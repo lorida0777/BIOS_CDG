@@ -12,3 +12,9 @@ __pycache__/
 .*.hf-transaction-*/
 # Clips Pexels bruts (lourds, retéléchargeables : voir STORYBOARD-v2.md)
 video/assets/footage/pexels/
+video-v2/node_modules/
+video-v2/.hyperframes/
+video-v2/.thumbnails/
+video-v2/.transcode-cache/
+video-v2/.waveform-cache/
+rendus/.log-*.txt
