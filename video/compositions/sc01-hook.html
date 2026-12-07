@@ -1,0 +1,154 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #193357; color: #fff; }
+    .s1-abs { position: absolute; inset: 0; }
+    /* Fond : marine BIOS, plus clair au centre */
+    #s1-bg { background: radial-gradient(ellipse 75% 70% at 50% 38%, #24497c 0%, #193357 42%, #0f2140 75%, #0b1830 100%); }
+    #s1-world { position: absolute; inset: 0; }
+    .s1-bokeh { position: absolute; border-radius: 50%; }
+    #s1-net { width: 1920px; height: 1080px; }
+    /* Traînées de lumière orange dans les coins */
+    .s1-flare { position: absolute; border-radius: 50%; mix-blend-mode: screen; }
+    #s1-flare-tl { left: -420px; top: -150px; width: 1100px; height: 300px; background: radial-gradient(ellipse at center, rgba(255,170,90,.9) 0%, rgba(232,122,40,.45) 30%, rgba(232,122,40,0) 70%); }
+    #s1-flare-br { right: -480px; bottom: 30px; width: 1200px; height: 280px; background: radial-gradient(ellipse at center, rgba(255,170,90,.85) 0%, rgba(232,122,40,.4) 30%, rgba(232,122,40,0) 70%); }
+    /* Horizon lumineux en bas */
+    #s1-horizon { position: absolute; left: 0; right: 0; top: 973px; height: 3px; background: linear-gradient(90deg, rgba(111,143,191,0) 0%, rgba(111,143,191,.55) 18%, rgba(232,122,40,.95) 50%, rgba(111,143,191,.55) 80%, rgba(232,122,40,.9) 100%); }
+    #s1-horizon-glow { position: absolute; left: 0; right: 0; top: 900px; height: 180px; background: radial-gradient(ellipse 40% 50% at 50% 42%, rgba(232,122,40,.22) 0%, rgba(232,122,40,0) 70%), radial-gradient(ellipse 30% 45% at 100% 42%, rgba(232,122,40,.3) 0%, rgba(232,122,40,0) 70%); }
+    #s1-floor { position: absolute; left: 0; right: 0; top: 976px; bottom: 0; background: linear-gradient(180deg, rgba(36,73,124,.35), rgba(11,24,48,0)); }
+    #s1-vign { background: radial-gradient(ellipse at 50% 45%, transparent 45%, rgba(5,12,28,.6) 100%); }
+    #s1-title { position: absolute; left: 0; right: 0; top: 520px; text-align: center; font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 74px; line-height: 1.1; letter-spacing: -.01em; text-shadow: 0 4px 30px rgba(5,12,28,.6); }
+    #s1-title .w { display: inline-block; margin: 0 .22em; }
+    #s1-title .ic { display: inline-block; width: .62em; height: .62em; margin-right: .22em; vertical-align: -.02em; }
+    #s1-next em { font-style: normal; color: #e87a28; }
+    #s1-title em { font-style: normal; color: #e87a28; }
+    #s1-next { position: absolute; left: 0; right: 0; top: 728px; text-align: center; font-family: "Open Sans", sans-serif; font-weight: 400; font-size: 42px; color: rgba(255,255,255,.92); text-shadow: 0 2px 20px rgba(5,12,28,.6); }
+    /* Données : chiffres et mini-graphiques posés sur le réseau */
+    #s1-data { position: absolute; inset: 0; }
+    .s1-d { position: absolute; font-family: "Montserrat", sans-serif; font-weight: 500; white-space: nowrap; color: rgba(220,231,246,.9); text-shadow: none; }
+    .s1-d.o { color: #f39a4e; }
+    .s1-chip { padding: 5px 11px; border: 1px solid rgba(160,186,224,.25); border-radius: 6px; background: rgba(15,33,64,.25); }
+    .s1-d small { font-size: .62em; font-weight: 500; letter-spacing: .08em; color: rgba(201,211,224,.7); margin-right: .45em; }
+    .s1-g { position: absolute; }
+    #s1-flash { background: radial-gradient(circle at 50% 31.5%, #fff1e0 0%, #f39a4e 18%, #e87a28 45%); }
+  </style>
+  <div id="root" data-composition-id="sc01" data-width="1920" data-height="1080">
+    <div id="s1-bg" class="s1-abs"></div>
+    <div id="s1-world">
+      <div id="s1-bokeh" class="s1-abs"></div>
+      <svg id="s1-net" class="s1-abs" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
+      <div id="s1-data">
+        <div class="s1-d o" id="s1-n1" style="left:250px;top:150px;font-size:26px">+12,4 %</div>
+        <div class="s1-d s1-chip" id="s1-n2" style="left:1290px;top:118px;font-size:20px"><small>FILIALE A</small>1 248 650 €</div>
+        <div class="s1-d s1-chip" id="s1-n3" style="left:470px;top:420px;font-size:18px"><small>HOLDING</small>32,6 %</div>
+        <div class="s1-d s1-chip" id="s1-n4" style="left:1400px;top:430px;font-size:18px"><small>SCI</small>18,2 %</div>
+        <div class="s1-d" id="s1-n5" style="left:110px;top:330px;font-size:20px"><small>GIE</small>×3,1</div>
+        <div class="s1-d o" id="s1-n6" style="left:1690px;top:250px;font-size:22px">−4,1 %</div>
+        <div class="s1-d" id="s1-n7" style="left:700px;top:120px;font-size:16px"><small>TRÉSORERIE</small>+215 k€</div>
+        <div class="s1-d s1-chip" id="s1-n8" style="left:180px;top:830px;font-size:18px"><small>ENTITÉ 12</small>−8 %</div>
+        <div class="s1-d o" id="s1-n9" style="left:1560px;top:840px;font-size:21px">+27 %</div>
+        <svg class="s1-g" id="s1-spark" style="left:300px;top:225px" width="190" height="70" viewBox="0 0 190 70" aria-hidden="true"><path id="s1-spark-l" pathLength="1" d="M4 60 L30 48 L52 54 L78 36 L102 42 L126 24 L150 30 L186 8" fill="none" stroke="#F39A4E" stroke-width="3" stroke-linecap="butt" stroke-linejoin="round" stroke-dasharray="1" stroke-dashoffset="1"/><circle id="s1-spark-d" cx="186" cy="8" r="5" fill="#F39A4E"/></svg>
+        <svg class="s1-g" id="s1-bars" style="left:1500px;top:300px" width="150" height="90" viewBox="0 0 150 90" aria-hidden="true"><g fill="rgba(160,186,224,.75)"><rect class="s1-bar" x="4" y="50" width="20" height="38" rx="2"/><rect class="s1-bar" x="32" y="38" width="20" height="50" rx="2"/><rect class="s1-bar" x="60" y="44" width="20" height="44" rx="2"/><rect class="s1-bar" x="88" y="22" width="20" height="66" rx="2"/></g><rect class="s1-bar" x="116" y="4" width="20" height="84" rx="2" fill="#E87A28"/></svg>
+        <svg class="s1-g" id="s1-donut" style="left:640px;top:270px" width="84" height="84" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="32" fill="none" stroke="rgba(160,186,224,.3)" stroke-width="9"/><circle id="s1-donut-a" cx="42" cy="42" r="32" fill="none" stroke="#E87A28" stroke-width="9" stroke-dasharray="201.06 201.06" stroke-dashoffset="201.06" transform="rotate(-90 42 42)"/><text x="42" y="48" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="700" font-size="17" fill="#fff">72%</text></svg>
+        <svg class="s1-g" id="s1-spark2" style="left:1180px;top:790px" width="200" height="60" viewBox="0 0 200 60" aria-hidden="true"><path id="s1-spark2-l" pathLength="1" d="M4 40 L28 34 L50 44 L76 26 L100 32 L124 18 L148 24 L172 12 L196 16" fill="none" stroke="rgba(220,231,246,.8)" stroke-width="2.5" stroke-linecap="butt" stroke-linejoin="round" stroke-dasharray="1" stroke-dashoffset="1"/></svg>
+      </div>
+    </div>
+    <div id="s1-flare-tl" class="s1-flare"></div>
+    <div id="s1-flare-br" class="s1-flare"></div>
+    <div id="s1-horizon-glow"></div>
+    <div id="s1-floor"></div>
+    <div id="s1-horizon"></div>
+    <div id="s1-vign" class="s1-abs"></div>
+    <div id="s1-title" class="clip" data-start="1.0" data-duration="7.9" data-var-text="hook_title"><span class="w" id="s1-w1"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#E87A28" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="9" width="7" height="12.5" rx="1"/><rect x="11" y="3" width="10.5" height="18.5" rx="1"/><path d="M5 12.5h2M5 16h2M14 6.5h4.5M14 10h4.5M14 13.5h4.5M14 17h4.5"/></svg>Plusieurs entités.</span><span class="w" id="s1-w2"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#E87A28" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="3" width="6" height="6" rx="1"/><rect x="15.5" y="5" width="6" height="6" rx="1"/><rect x="6" y="15" width="6" height="6" rx="1"/><path d="M8.5 6.5l7 1M10 15l6.5-4" stroke-dasharray="2 2.5"/></svg>Des chiffres dispersés.</span></div>
+    <div id="s1-next" class="clip" data-start="5.4" data-duration="3.5">Une vision groupe qui vous <em>échappe&nbsp;?</em></div>
+    <div id="s1-flash" class="s1-abs"></div>
+  </div>
+  <script>
+    (function () {
+      function rnd(s) { return function () { s = (s * 9301 + 49297) % 233280; return s / 233280; }; }
+      var CX = 960, CY = 340, r = rnd(7), pts = [], lines = "", spokes = "", dotsBlue = "", dotsOrange = "", dotsDim = "";
+      // Points répartis sur toute l'image, plus denses autour du noyau
+      for (var i = 0; i < 170; i++) {
+        var a = r() * Math.PI * 2, d = Math.pow(r(), 0.85) * 640 + 40;
+        var x = CX + Math.cos(a) * d * 1.65, y = CY + Math.sin(a) * d * 0.95;
+        if (y > 960 || y < -40) { y = CY + (y - CY) * 0.55; }
+        pts.push([x, y, r()]);
+      }
+      for (i = 0; i < pts.length; i++) {
+        for (var j = i + 1; j < pts.length; j++) {
+          var dx = pts[i][0] - pts[j][0], dy = pts[i][1] - pts[j][1], dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < 175) {
+            var warm = pts[i][2] < 0.3 && pts[j][2] < 0.3;
+            lines += '<line x1="' + pts[i][0].toFixed(1) + '" y1="' + pts[i][1].toFixed(1) + '" x2="' + pts[j][0].toFixed(1) + '" y2="' + pts[j][1].toFixed(1) + '" stroke="' + (warm ? "rgba(232,122,40," + (0.45 - dist / 600).toFixed(3) + ")" : "rgba(160,186,224," + (0.3 - dist / 800).toFixed(3) + ")") + '" stroke-width="1.1"/>';
+          }
+        }
+        var dc = Math.sqrt(Math.pow(pts[i][0] - CX, 2) + Math.pow(pts[i][1] - CY, 2));
+        if (dc < 560 && r() < 0.42) spokes += '<line pathLength="1" x1="' + CX + '" y1="' + CY + '" x2="' + pts[i][0].toFixed(1) + '" y2="' + pts[i][1].toFixed(1) + '" stroke="rgba(244,160,90,' + (0.75 - dc / 900).toFixed(2) + ')" stroke-width="1.3" stroke-dasharray="1" stroke-dashoffset="1"/>';
+      }
+      for (i = 0; i < pts.length; i++) {
+        var p = pts[i], c = '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="';
+        if (p[2] < 0.3) dotsOrange += c + (2.6 + r() * 2.4).toFixed(1) + '" fill="#F39A4E"/>';
+        else if (p[2] < 0.62) dotsBlue += c + (2.2 + r() * 2.2).toFixed(1) + '" fill="#DCE7F6"/>';
+        else dotsDim += c + (1.2 + r() * 1.4).toFixed(1) + '" fill="rgba(201,211,224,' + (0.35 + r() * 0.4).toFixed(2) + ')"/>';
+      }
+      document.getElementById("s1-net").innerHTML =
+        "<defs>" +
+        '<filter id="s1-glow-o" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5" result="b"/><feFlood flood-color="#E87A28" flood-opacity=".9"/><feComposite in2="b" operator="in" result="g"/><feMerge><feMergeNode in="g"/><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge></filter>' +
+        '<filter id="s1-glow-b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5" result="b"/><feFlood flood-color="#7FA3D6" flood-opacity=".95"/><feComposite in2="b" operator="in" result="g"/><feMerge><feMergeNode in="g"/><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge></filter>' +
+        '<radialGradient id="s1-halo"><stop offset="0" stop-color="rgba(255,190,120,.95)"/><stop offset=".18" stop-color="rgba(232,122,40,.75)"/><stop offset=".5" stop-color="rgba(232,122,40,.22)"/><stop offset="1" stop-color="rgba(232,122,40,0)"/></radialGradient>' +
+        "</defs>" +
+        '<g id="s1-cloud"><g id="s1-lines">' + lines + '</g><g id="s1-dim">' + dotsDim + '</g><g id="s1-blue" filter="url(#s1-glow-b)">' + dotsBlue + '</g><g id="s1-orange" filter="url(#s1-glow-o)">' + dotsOrange + "</g></g>" +
+        '<g id="s1-spokes">' + spokes + "</g>" +
+        '<g id="s1-core"><circle id="s1-halo-c" cx="' + CX + '" cy="' + CY + '" r="150" fill="url(#s1-halo)"/><circle id="s1-ring" cx="' + CX + '" cy="' + CY + '" r="30" fill="none" stroke="rgba(255,200,150,.85)" stroke-width="2"/><circle cx="' + CX + '" cy="' + CY + '" r="17" fill="#FFD9B0"/><circle cx="' + CX + '" cy="' + CY + '" r="10" fill="#FFF4E8"/></g>';
+
+      // Bokeh : disques flous marine clair et orange, en arrière-plan
+      var bk = "", rb = rnd(31);
+      for (i = 0; i < 22; i++) {
+        var sz = 20 + rb() * 70, bx = rb() * 1920, by = 120 + rb() * 860, warmB = rb() < 0.3, op = 0.12 + rb() * 0.22;
+        bk += '<div class="s1-bokeh" style="left:' + bx.toFixed(0) + "px;top:" + by.toFixed(0) + "px;width:" + sz.toFixed(0) + "px;height:" + sz.toFixed(0) + "px;opacity:" + op.toFixed(2) + ";background:radial-gradient(circle, " + (warmB ? "rgba(232,122,40,.9)" : "rgba(111,143,191,.9)") + ' 0%, rgba(0,0,0,0) 70%)"></div>';
+      }
+      document.getElementById("s1-bokeh").innerHTML = bk;
+
+      var tl = gsap.timeline({ paused: true });
+      tl.fromTo("#s1-bg", { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "power2.out" }, 0);
+      tl.fromTo("#s1-bokeh", { opacity: 0, x: -30 }, { opacity: 1, x: 30, duration: 8.9, ease: "sine.inOut" }, 0);
+      // Légère poussée caméra continue
+      tl.fromTo("#s1-world", { scale: 1, transformOrigin: "960px 340px" }, { scale: 1.06, transformOrigin: "960px 340px", duration: 7.9, ease: "power1.inOut" }, 0);
+      // Convergence du réseau
+      tl.fromTo("#s1-cloud", { scale: 1.4, opacity: 0, svgOrigin: "960 340" }, { scale: 1, opacity: 1, svgOrigin: "960 340", duration: 3.2, ease: "power2.out" }, 0);
+      tl.fromTo("#s1-blue circle, #s1-orange circle", { opacity: 0 }, { opacity: 1, duration: 0.5, stagger: { each: 0.006, from: "edges" }, ease: "power1.out" }, 0.15);
+      tl.fromTo("#s1-spokes line", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.1, stagger: 0.025, ease: "power2.inOut" }, 1.0);
+      tl.fromTo("#s1-core", { scale: 0, svgOrigin: "960 340" }, { scale: 1, svgOrigin: "960 340", duration: 0.9, ease: "expo.out" }, 1.0);
+      tl.fromTo("#s1-halo-c", { scale: 0.7, svgOrigin: "960 340" }, { scale: 1.15, svgOrigin: "960 340", duration: 1.7, ease: "sine.inOut", yoyo: true, repeat: 1 }, 1.6);
+      tl.fromTo("#s1-ring", { scale: 1, opacity: 1, svgOrigin: "960 340" }, { scale: 1.6, opacity: 0.3, svgOrigin: "960 340", duration: 1.8, ease: "power2.out" }, 3.2);
+      // Chiffres et mini-graphiques : ils s'allument un à un sur le réseau, puis dérivent doucement
+      var order = ["#s1-n1", "#s1-spark", "#s1-n2", "#s1-n5", "#s1-donut", "#s1-n4", "#s1-bars", "#s1-n7", "#s1-n3", "#s1-n6", "#s1-n8", "#s1-spark2", "#s1-n9"];
+      order.forEach(function (id, k) {
+        tl.fromTo(id, { opacity: 0, y: 14 }, { opacity: 0.42, y: 0, duration: 0.8, ease: "power2.out" }, 0.7 + k * 0.17);
+      });
+      tl.fromTo("#s1-data", { y: 0 }, { y: -18, duration: 7.9, ease: "none" }, 0);
+      tl.fromTo("#s1-spark-l", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.0, ease: "power2.out" }, 0.9);
+      tl.fromTo("#s1-spark-d", { scale: 0, svgOrigin: "186 8" }, { scale: 1, svgOrigin: "186 8", duration: 0.4, ease: "back.out(3)" }, 1.8);
+      tl.fromTo("#s1-donut-a", { strokeDashoffset: 201.06 }, { strokeDashoffset: 56.3, duration: 1.1, ease: "power2.out" }, 1.45);
+      tl.fromTo(".s1-bar", { scaleY: 0, transformOrigin: "50% 100%" }, { scaleY: 1, transformOrigin: "50% 100%", duration: 0.6, stagger: 0.08, ease: "expo.out" }, 1.75);
+      tl.fromTo("#s1-spark2-l", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.0, ease: "power2.out" }, 2.75);
+      // Lumières : traînées orange et horizon
+      tl.fromTo("#s1-flare-tl", { opacity: 0, x: -120, rotation: 24 }, { opacity: 1, x: 40, rotation: 24, duration: 5.5, ease: "power2.out" }, 0.3);
+      tl.fromTo("#s1-flare-br", { opacity: 0, x: 120, rotation: -14 }, { opacity: 1, x: -40, rotation: -14, duration: 5.5, ease: "power2.out" }, 0.6);
+      tl.fromTo("#s1-horizon", { scaleX: 0, transformOrigin: "50% 50%" }, { scaleX: 1, duration: 1.4, ease: "power2.inOut" }, 0.5);
+      tl.fromTo(["#s1-horizon-glow", "#s1-floor"], { opacity: 0 }, { opacity: 1, duration: 1.2, ease: "power2.out" }, 1.0);
+      // Titre mot à mot, puis immobile
+      [["#s1-w1", 1.0], ["#s1-w2", 3.05]].forEach(function (w) {
+        tl.fromTo(w[0], { opacity: 0, y: 46, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.8, ease: "expo.out" }, w[1]);
+      });
+      tl.fromTo("#s1-next", { opacity: 0 }, { opacity: 1, duration: 0.7, ease: "power2.out" }, 5.4);
+      // Sortie : la caméra plonge dans le noyau, qui envahit l'image en flash orange (raccord scène 2)
+      tl.to(["#s1-title", "#s1-next"], { opacity: 0, y: -24, duration: 0.35, ease: "power3.in" }, 7.9);
+      tl.to(["#s1-data", "#s1-bokeh", "#s1-flare-tl", "#s1-flare-br", "#s1-horizon", "#s1-horizon-glow", "#s1-floor"], { opacity: 0, duration: 0.45, ease: "power3.in" }, 7.85);
+      tl.to("#s1-world", { scale: 7, transformOrigin: "960px 340px", duration: 1.0, ease: "power3.in" }, 7.9);
+      tl.to("#s1-halo-c", { scale: 3, svgOrigin: "960 340", duration: 0.9, ease: "power3.in" }, 7.95);
+      tl.fromTo("#s1-flash", { opacity: 0, scale: 0.15, transformOrigin: "50% 31.5%" }, { opacity: 1, scale: 1, transformOrigin: "50% 31.5%", duration: 0.55, ease: "power2.in" }, 8.3);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["sc01"] = tl;
+    })();
+  </script>
+</template>

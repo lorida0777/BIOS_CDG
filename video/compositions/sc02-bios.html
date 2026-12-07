@@ -1,0 +1,69 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #193357; color: #fff; }
+    #s2-stage { position: absolute; inset: 0; }
+    #s2-photo { position: absolute; top: 0; bottom: 0; right: 0; width: 1260px; overflow: hidden; clip-path: polygon(15.9% 0, 100% 0, 100% 100%, 0% 100%); background: #13284a; }
+    #s2-photo-img { position: absolute; inset: 0; background: url("assets/equipe.jpg") no-repeat 50% 80% / auto 140%; }
+    #s2-photo-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(25,51,87,.85) 0%, rgba(25,51,87,.15) 18%, rgba(25,51,87,0) 35%); }
+    /* Raccord avec la scène 1 : le flash orange se resserre en barre */
+    #s2-wipe { position: absolute; inset: 0; background: #e87a28; }
+    #s2-edge { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+    #s2-left { position: absolute; left: 106px; top: 270px; width: 768px; }
+    #s2-logo-wrap { width: 461px; }
+    #s2-logo { display: block; width: 461px; height: auto; }
+    .s2-sub { display: flex; justify-content: space-between; width: 461px; margin-top: 17px; font-family: "Montserrat", sans-serif; font-weight: 600; font-size: 36px; line-height: 1; color: #fff; }
+    .s2-sub span { display: inline-block; }
+    #s2-line { margin-top: 58px; font-family: "Montserrat", sans-serif; font-weight: 600; font-size: 42px; line-height: 1.4; }
+    #s2-line .m { display: block; overflow: hidden; }
+    #s2-line .m span { display: block; }
+    #s2-line b { font-family: "Montserrat", sans-serif; font-weight: 700; color: #e87a28; }
+    #s2-geo { display: flex; align-items: flex-start; gap: 19px; margin-top: 42px; font-family: "Montserrat", sans-serif; }
+    .s2-place { display: flex; flex-direction: column; gap: 9px; font-weight: 500; font-size: 24px; color: #fff; }
+    .s2-place b { font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #e87a28; font-size: 19px; margin-bottom: 4px; }
+    .s2-place em { font-style: normal; display: block; }
+    #s2-link { flex: 0 0 77px; margin-top: 11px; height: 1px; background: linear-gradient(90deg, #c9d3e0, #e87a28); }
+  </style>
+  <div id="root" data-composition-id="sc02" data-width="1920" data-height="1080">
+    <div id="s2-stage">
+      <div id="s2-photo"><div id="s2-photo-img"></div><div id="s2-photo-shade"></div></div>
+      <svg id="s2-edge" viewBox="0 0 1920 1080" aria-hidden="true"><line id="s2-edge-line" x1="860" y1="0" x2="660" y2="1080" stroke="#E87A28" stroke-width="7"/></svg>
+      <div id="s2-wipe"></div>
+      <div id="s2-left">
+        <div id="s2-logo-wrap"><img id="s2-logo" src="assets/logo-bios.png" alt="BIOS" /></div>
+        <div class="s2-sub" id="s2-sub"><span>M</span><span>A</span><span>D</span><span>A</span><span>G</span><span>A</span><span>S</span><span>C</span><span>A</span><span>R</span></div>
+        <div id="s2-line">
+          <div class="m" id="s2-m1"><span>Nous fiabilisons les chiffres</span></div>
+          <div class="m" id="s2-m2"><span>de votre groupe,</span></div>
+          <div class="m" id="s2-m3"><span>de l'<b>intercompany</b></span></div>
+          <div class="m" id="s2-m4"><span>au <b>pilotage</b>.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var tl = gsap.timeline({ paused: true });
+      // L'arête orange est déjà là (raccord avec la scène 1) ; le masque s'ouvre depuis l'arête vers la droite
+      // Le flash orange de la scène 1 se replie sur l'arête oblique, puis le masque photo s'ouvre depuis l'arête
+      tl.fromTo("#s2-wipe", { clipPath: "polygon(0px 0px, 1920px 0px, 1920px 1080px, 0px 1080px)" }, { clipPath: "polygon(856px 0px, 864px 0px, 664px 1080px, 656px 1080px)", duration: 0.9, ease: "expo.inOut" }, 0);
+      tl.to("#s2-wipe", { opacity: 0, duration: 0.01 }, 0.92);
+      tl.fromTo("#s2-edge-line", { opacity: 0 }, { opacity: 1, duration: 0.01 }, 0.9);
+      tl.fromTo("#s2-photo", { clipPath: "polygon(15.9% 0%, 15.9% 0%, 0% 100%, 0% 100%)" }, { clipPath: "polygon(15.9% 0%, 100% 0%, 100% 100%, 0% 100%)", duration: 1.2, ease: "expo.out" }, 0.75);
+      // Léger travelling caméra sur la photo
+      tl.fromTo("#s2-photo-img", { scale: 1.12, x: 40 }, { scale: 1.0, x: 0, duration: 7.9, ease: "power2.inOut" }, 0);
+      // Logo révélé en balayage, puis EXPERTISE lettre à lettre
+      tl.fromTo("#s2-logo-wrap", { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.9, ease: "expo.out" }, 0.9);
+      tl.fromTo("#s2-sub span", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.6, stagger: 0.04, ease: "expo.out" }, 1.4);
+      // Phrase en masque ligne par ligne
+      tl.fromTo("#s2-m1 span", { yPercent: 105 }, { yPercent: 0, duration: 0.8, ease: "power4.out" }, 2.42);
+      tl.fromTo("#s2-m2 span", { yPercent: 105 }, { yPercent: 0, duration: 0.8, ease: "power4.out" }, 3.64);
+      tl.fromTo("#s2-m3 span", { yPercent: 105 }, { yPercent: 0, duration: 0.8, ease: "power4.out" }, 4.5);
+      tl.fromTo("#s2-m4 span", { yPercent: 105 }, { yPercent: 0, duration: 0.8, ease: "power4.out" }, 5.35);
+      // Sortie : poussée vers la gauche
+      tl.to("#s2-left", { x: -160, opacity: 0, duration: 0.4, ease: "power3.in" }, 7.4);
+      tl.to(["#s2-photo", "#s2-edge"], { x: -520, opacity: 0, duration: 0.45, ease: "power3.in" }, 7.45);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["sc02"] = tl;
+    })();
+  </script>
+</template>

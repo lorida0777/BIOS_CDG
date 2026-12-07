@@ -1,0 +1,218 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #193357; color: #fff; }
+    #s5-stars { position: absolute; inset: 0; z-index: 5; }
+    #s5-dim { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 50%, rgba(10,14,26,.6) 0%, rgba(10,14,26,.85) 80%); }
+    #s5-end { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 50%, rgba(5,12,28,0) 40%, rgba(5,12,28,.55) 100%), #193357; clip-path: polygon(0px 0px, 0px 0px, 0px 0px, 0px 0px); }
+    #s5-fx { position: absolute; inset: 0; }
+    .s5-cres { position: absolute; left: 960px; top: 540px; width: 0; height: 0; }
+    .s5-pt { position: absolute; left: 0; top: 0; border-radius: 50%; background: #fff; will-change: transform, opacity; }
+    .s5-lune { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+    #s5-beamw { position: absolute; left: 960px; top: 540px; width: 0; height: 0; transform: rotate(-30deg); mix-blend-mode: screen; }
+    #s5-beam { position: absolute; left: -1700px; top: -230px; width: 3400px; height: 460px; background: linear-gradient(180deg, rgba(255,160,60,0) 0%, rgba(255,170,75,.4) 22%, rgba(255,205,140,.8) 38%, rgba(255,240,215,.97) 47%, #fff 50%, rgba(255,240,215,.97) 53%, rgba(255,205,140,.8) 62%, rgba(255,170,75,.4) 78%, rgba(255,160,60,0) 100%); }
+    .s5-flare { position: absolute; width: 300px; height: 520px; top: -260px; background: radial-gradient(ellipse at 50% 50%, rgba(235,225,255,.95) 0%, rgba(160,130,255,.75) 18%, rgba(120,90,255,.3) 45%, rgba(110,80,255,0) 70%); }
+    #s5-fl1 { left: -620px; } #s5-fl2 { left: 380px; }
+    #s5-mini { position: absolute; left: 614.5px; top: 421.2px; width: 691px; height: auto; }
+    #s5-scene { position: absolute; inset: 0; }
+    #s5-circ { position: absolute; inset: 0; }
+    #s5-h { position: absolute; left: 106px; top: 150px; font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 56px; line-height: 1.1; }
+    #s5-h .m { display: block; overflow: hidden; padding-bottom: 4px; }
+    #s5-h .m span { display: block; }
+    #s5-h em { font-style: normal; color: #e87a28; }
+    #s5-kick { position: absolute; left: 106px; top: 108px; font-family: "Montserrat", sans-serif; font-weight: 600; font-size: 20px; letter-spacing: .18em; text-transform: uppercase; color: #e87a28; }
+    #s5-rows { position: absolute; left: 106px; top: 400px; width: 1708px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px; }
+    .s5-g { height: 400px; border-radius: 16px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); display: flex; flex-direction: column; justify-content: center; gap: 26px; padding: 0 48px; }
+    .s5-g svg { width: 84px; height: 84px; }
+    .s5-g b { font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 40px; line-height: 1.15; }
+    .s5-g small { font-family: "Open Sans", sans-serif; font-size: 25px; line-height: 1.35; color: #c9d3e0; }
+    #s5-team { position: absolute; inset: 0; background: #193357; }
+    .s5-p { position: absolute; width: 217px; height: 217px; border-radius: 6px; overflow: hidden; background-color: #13284a; }
+    .s5-img { position: absolute; inset: 0; background-size: cover; background-position: center 30%; background-repeat: no-repeat; }
+    #s5-tcap { position: absolute; left: 0; right: 0; top: 958px; text-align: center; font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 54px; line-height: 1.1; }
+    #s5-tcap .m { display: inline-block; vertical-align: top; overflow: hidden; padding-bottom: 4px; }
+    #s5-tcap .m span { display: block; }
+    #s5-tcap em { font-style: normal; color: #e87a28; }
+  </style>
+  <div id="root" data-composition-id="sc05" data-width="1920" data-height="1080">
+    <div id="s5-scene">
+      <div id="s5-circ">
+        <div id="s5-kick">Pour quels groupes&nbsp;?</div>
+        <div id="s5-h"><div class="m" id="s5-h1"><span>Des groupes <em>de toutes tailles</em></span></div></div>
+        <div id="s5-rows">
+          <div class="s5-g" id="s5-r1"><svg viewBox="0 0 48 48" fill="none" stroke="#e87a28" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 42h38M8 42V20h12v22M20 42V8h16v34M36 42V24h6v18"/><path d="M12 26h4M12 32h4M25 14h6M25 20h6M25 26h6M25 32h6"/></svg><b>Groupes multi-entités</b><small>Plusieurs sociétés ou sites</small></div>
+          <div class="s5-g" id="s5-r2"><svg viewBox="0 0 48 48" fill="none" stroke="#e87a28" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="10" r="5"/><circle cx="11" cy="34" r="5"/><circle cx="37" cy="34" r="5"/><path d="M24 15v6M11 29v-4h26v4M24 21v4"/></svg><b>Holdings &amp; filiales</b><small>Flux financiers entre entités</small></div>
+          <div class="s5-g" id="s5-r3"><svg viewBox="0 0 48 48" fill="none" stroke="#e87a28" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 42h36M10 42V12l10-5v35M20 42V18h18v24"/><path d="M14 16h2M14 22h2M14 28h2M25 24h2M31 24h2M25 30h2M31 30h2M25 36h2M31 36h2"/></svg><b>Structures complexes</b><small>SCI, GIE, vision groupe</small></div>
+        </div>
+      </div>
+      <div id="s5-team">
+        <div class="s5-p" id="s5-p01" style="left:176.5px;top:40px"><div class="s5-img" style="background-image:url('assets/portraits/c01.jpg')"></div></div>
+        <div class="s5-p" id="s5-p02" style="left:401.5px;top:40px"><div class="s5-img" style="background-image:url('assets/portraits/c02.jpg')"></div></div>
+        <div class="s5-p" id="s5-p03" style="left:626.5px;top:40px"><div class="s5-img" style="background-image:url('assets/portraits/c03.jpg')"></div></div>
+        <div class="s5-p" id="s5-p04" style="left:851.5px;top:40px"><div class="s5-img" style="background-image:url('assets/portraits/c04.jpg')"></div></div>
+        <div class="s5-p" id="s5-p05" style="left:1076.5px;top:40px"><div class="s5-img" style="background-image:url('assets/portraits/c05.jpg')"></div></div>
+        <div class="s5-p" id="s5-p06" style="left:1301.5px;top:40px"><div class="s5-img" style="background-image:url('assets/portraits/c06.jpg')"></div></div>
+        <div class="s5-p" id="s5-p07" style="left:1526.5px;top:40px"><div class="s5-img" style="background-image:url('assets/portraits/c07.jpg')"></div></div>
+        <div class="s5-p" id="s5-p08" style="left:289.0px;top:265px"><div class="s5-img" style="background-image:url('assets/portraits/c08.jpg')"></div></div>
+        <div class="s5-p" id="s5-p09" style="left:514.0px;top:265px"><div class="s5-img" style="background-image:url('assets/portraits/c09.jpg')"></div></div>
+        <div class="s5-p" id="s5-p10" style="left:739.0px;top:265px"><div class="s5-img" style="background-image:url('assets/portraits/c10.jpg')"></div></div>
+        <div class="s5-p" id="s5-p11" style="left:964.0px;top:265px"><div class="s5-img" style="background-image:url('assets/portraits/c11.jpg')"></div></div>
+        <div class="s5-p" id="s5-p12" style="left:1189.0px;top:265px"><div class="s5-img" style="background-image:url('assets/portraits/c12.jpg')"></div></div>
+        <div class="s5-p" id="s5-p13" style="left:1414.0px;top:265px"><div class="s5-img" style="background-image:url('assets/portraits/c13.jpg')"></div></div>
+        <div class="s5-p" id="s5-p14" style="left:176.5px;top:490px"><div class="s5-img" style="background-image:url('assets/portraits/c14.jpg')"></div></div>
+        <div class="s5-p" id="s5-p15" style="left:401.5px;top:490px"><div class="s5-img" style="background-image:url('assets/portraits/c15.jpg')"></div></div>
+        <div class="s5-p" id="s5-p16" style="left:626.5px;top:490px"><div class="s5-img" style="background-image:url('assets/portraits/c16.jpg')"></div></div>
+        <div class="s5-p" id="s5-p17" style="left:851.5px;top:490px"><div class="s5-img" style="background-image:url('assets/portraits/c17.jpg')"></div></div>
+        <div class="s5-p" id="s5-p18" style="left:1076.5px;top:490px"><div class="s5-img" style="background-image:url('assets/portraits/c18.jpg')"></div></div>
+        <div class="s5-p" id="s5-p19" style="left:1301.5px;top:490px"><div class="s5-img" style="background-image:url('assets/portraits/c19.jpg')"></div></div>
+        <div class="s5-p" id="s5-p20" style="left:1526.5px;top:490px"><div class="s5-img" style="background-image:url('assets/portraits/c20.jpg')"></div></div>
+        <div class="s5-p" id="s5-p21" style="left:289.0px;top:715px"><div class="s5-img" style="background-image:url('assets/portraits/c21.jpg')"></div></div>
+        <div class="s5-p" id="s5-p22" style="left:514.0px;top:715px"><div class="s5-img" style="background-image:url('assets/portraits/c22.jpg')"></div></div>
+        <div class="s5-p" id="s5-p23" style="left:739.0px;top:715px"><div class="s5-img" style="background-image:url('assets/portraits/c23.jpg')"></div></div>
+        <div class="s5-p" id="s5-p24" style="left:964.0px;top:715px"><div class="s5-img" style="background-image:url('assets/portraits/c24.jpg')"></div></div>
+        <div class="s5-p" id="s5-p25" style="left:1189.0px;top:715px"><div class="s5-img" style="background-image:url('assets/portraits/c25.jpg')"></div></div>
+        <div class="s5-p" id="s5-p26" style="left:1414.0px;top:715px"><div class="s5-img" style="background-image:url('assets/portraits/c26.jpg')"></div></div>
+        <div id="s5-tcap"><div class="m" id="s5-t1"><span>Près de <em id="s5-num">100</em> <em>entités légales</em>&nbsp;</span></div><div class="m" id="s5-t2"><span>accompagnées.</span></div></div>
+      </div>
+    </div>
+    <div data-hf-id="hf-2kq1" id="s5-stars"><div data-hf-id="hf-l1ck" id="s5-dim"></div>
+      <div data-hf-id="hf-0c3w" id="s5-fx">
+        <div data-hf-id="hf-fyzo" id="s5-cl" class="s5-cres"></div><div data-hf-id="hf-82rm" id="s5-cr" class="s5-cres"></div>
+      </div>
+      <div data-hf-id="hf-99c2" id="s5-beamw"><div data-hf-id="hf-qm5b" id="s5-beam"></div><div data-hf-id="hf-jo4x" id="s5-fl1" class="s5-flare"></div><div data-hf-id="hf-nm8y" id="s5-fl2" class="s5-flare"></div></div>
+      <div data-hf-id="hf-cfi5" id="s5-end"></div>
+      <img data-hf-id="hf-9jnw" id="s5-mini" src="assets/logo-bios-blanc.png" alt="BIOS">
+    </div>
+  </div>
+  <script>
+    (function () {
+      var tl = gsap.timeline({ paused: true });
+      // Entrée : balayage depuis la droite (raccord whip)
+      tl.fromTo("#s5-scene", { x: 520 }, { x: 0, duration: 0.9, ease: "expo.out" }, 0);
+      tl.fromTo("#s5-kick", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out" }, 0.8);
+      tl.fromTo("#s5-h1 span", { yPercent: 110 }, { yPercent: 0, duration: 0.85, ease: "power4.out" }, 0.8);
+      // Chaque type de groupe se pose sur son mot (voix à 0,7 s : groupes, holdings, structures)
+      [["#s5-r1", 0.75], ["#s5-r2", 2.12], ["#s5-r3", 3.22]].forEach(function (r) {
+        tl.fromTo(r[0], { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out" }, r[1]);
+        tl.fromTo(r[0], { borderColor: "#e87a28" }, { borderColor: "rgba(255,255,255,0.14)", duration: 0.9, ease: "power2.out", immediateRender: false }, r[1] + 0.3);
+        tl.fromTo(r[0] + " svg", { scale: 0.6 }, { scale: 1, duration: 0.5, ease: "back.out(2)" }, r[1] + 0.1);
+      });
+      // « Une équipe dédiée » : la photo d'équipe se découvre de bas en haut, fixe, sans zoom
+      // « Une équipe dédiée » : la mosaïque des 26 portraits se construit, chaque visage entier, sans zoom
+      tl.fromTo("#s5-team", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power1.out" }, 5.1);
+      var sd = 7, ord = [];
+      for (var q = 1; q <= 26; q++) ord.push("#s5-p" + (q < 10 ? "0" + q : q));
+      function rd() { sd = (sd * 9301 + 49297) % 233280; return sd / 233280; }
+      for (q = ord.length - 1; q > 0; q--) { var j = Math.floor(rd() * (q + 1)); var tp = ord[q]; ord[q] = ord[j]; ord[j] = tp; }
+      ord.forEach(function (id, n) {
+        tl.fromTo(id, { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.5, ease: "expo.out" }, 5.15 + n * 0.035);
+      });
+      tl.to("#s5-circ", { opacity: 0, duration: 0.3, ease: "power1.in" }, 5.6);
+      tl.fromTo("#s5-t1 span", { yPercent: 110 }, { yPercent: 0, duration: 0.8, ease: "power4.out" }, 5.12);
+      var cnt = { v: 0 };
+      tl.fromTo(cnt, { v: 0 }, { v: 100, duration: 1.0, ease: "power2.out", immediateRender: false, onUpdate: function () { document.getElementById("s5-num").textContent = Math.round(cnt.v); } }, 5.2);
+      tl.fromTo("#s5-t2 span", { yPercent: 110 }, { yPercent: 0, duration: 0.8, ease: "power4.out" }, 6.36);
+      tl.to("#s5-tcap", { opacity: 0, x: -40, duration: 0.4, ease: "power3.in" }, 7.9);
+      // Transition « Shape the future » : BIOS EXPERTISE entre deux croissants de particules, mosaïque restée droite
+      var g = 31;
+      function r2() { g = (g * 9301 + 49297) % 233280; return g / 233280; }
+      // Deux « lunes » d'une sphère de particules (mesurées sur la référence) :
+      // rayon 530 px, bord extérieur rond, bord intérieur presque droit (longitude ±53° autour de l'axe X),
+      // haut clairsemé, bas plus dense avec des points plus gros.
+      // Chaque particule est calculée à chaque image à partir du temps : rien n'est figé.
+      // Sphère de rayon R vue de face ; chaque lune est une bande de longitude ±50° qui tourne lentement
+      // (les points qui sortent d'un bord rentrent par l'autre, en fondu), avec profondeur (devant = plus gros, plus lumineux).
+      var R = 530, D = Math.PI / 180, BAND = 50 * D, PTS = [];
+      function build(side, host) {
+        var html = "", n = 0, s1 = Math.sin(-55 * D), s2 = Math.sin(50 * D);
+        var cols = ["255,255,255", "255,255,255", "255,255,255", "236,228,255", "196,176,255", "206,228,255"];
+        var list = [];
+        while (n < 1500) {
+          var lat = Math.asin(s1 + r2() * (s2 - s1)), lon = (r2() * 100 - 50) * D;
+          if (Math.sin(lat) < -0.25 && r2() > 0.5) continue;
+          // cœur dense sur l'arc, traîne qui s'échappe vers l'extérieur
+          var e = r2(), out = e < 0.75 ? (r2() - 0.5) * 0.05 : 0.03 + Math.pow(r2(), 2) * 0.22;
+          var t = r2(), sz = t < 0.55 ? 1.4 + r2() * 1.8 : t < 0.9 ? 3 + r2() * 3 : 6 + r2() * 4;
+          if (out > 0.06) sz *= 0.7;
+          var c = cols[Math.floor(r2() * cols.length)];
+          var glow = sz < 3 ? "0 0 " + (sz * 2.5).toFixed(0) + "px rgba(" + c + ",.8)"
+                            : "0 0 " + (sz * 0.8).toFixed(0) + "px rgba(255,255,255,.9),0 0 " + (sz * 2.6).toFixed(0) + "px " + (sz * 0.4).toFixed(1) + "px rgba(" + c + ",.55),0 0 " + (sz * 5).toFixed(0) + "px rgba(160,140,255,.25)";
+          var da = r2() * Math.PI * 2;
+          list.push({ side: side, lat: lat, lon: lon, out: out, sz: sz, op: (out > 0.08 ? 0.7 : 1) * (0.75 + r2() * 0.25),
+                      ph: r2() * 6.283, fq: 5 + r2() * 9, dx: Math.cos(da) * (6 + r2() * 14), dy: Math.sin(da) * (6 + r2() * 14), ds: 0.4 + r2() * 1.2 });
+          html += '<i class="s5-pt" style="width:' + sz.toFixed(1) + "px;height:" + sz.toFixed(1) + "px;margin:" + (-sz / 2).toFixed(1) + "px 0 0 " + (-sz / 2).toFixed(1) + "px;background:rgb(" + c + ");box-shadow:" + glow + '"></i>';
+          n++;
+        }
+        host.innerHTML = '<div class="s5-lune">' + html + "</div>";
+        var els = host.querySelectorAll(".s5-pt");
+        for (var i = 0; i < list.length; i++) { list[i].el = els[i]; PTS.push(list[i]); }
+      }
+      build(-1, document.getElementById("s5-cl"));
+      build(1, document.getElementById("s5-cr"));
+      // État animé par la timeline : form (arc fin -> lune), disp (dispersion vers l'extérieur), u (temps de vie en s)
+      var st = { form: 0, disp: 0, u: 0 };
+      function draw() {
+        var f = st.form, u = st.u, dsp = st.disp;
+        for (var i = 0; i < PTS.length; i++) {
+          var q = PTS[i];
+          // rotation lente de la sphère (18°/s) à l'intérieur de la bande, avec fondu aux bords de la bande
+          var lon = q.lon + u * 18 * D;
+          lon = ((lon + BAND) % (2 * BAND) + 2 * BAND) % (2 * BAND) - BAND;
+          var edge = Math.min(1, (BAND - Math.abs(lon)) / (6 * D));
+          var cl = Math.cos(q.lat), pz = cl * Math.sin(lon);
+          var k = 1 + q.out + dsp * (0.12 + q.out * 2.2) * q.ds;
+          var xs = q.side * R * cl * Math.cos(lon) * k, ys = R * Math.sin(q.lat) * k;
+          // naissance : chaque point part du bord extérieur (arc fin en parenthèse) et rejoint sa place
+          var xr = q.side * R * cl * k;
+          var x = xr + (xs - xr) * f, y = ys;
+          // légère dérive propre à chaque point
+          x += q.dx * u * 0.45; y += q.dy * u * 0.45;
+          var depth = 0.8 + 0.4 * (pz + 1) / 2;
+          var tw = 0.78 + 0.22 * Math.sin(q.ph + u * q.fq);
+          q.el.style.transform = "translate(" + x.toFixed(1) + "px," + y.toFixed(1) + "px) scale(" + depth.toFixed(2) + ")";
+          q.el.style.opacity = (Math.min(1, q.op * edge * tw * (0.8 + 0.35 * (pz + 1) / 2))).toFixed(3);
+        }
+      }
+      draw();
+      tl.set(["#s5-end", "#s5-mini", "#s5-beamw", "#s5-cl", "#s5-cr"], { opacity: 0 }, 0);
+      // Transition en 2 s (5,3 -> 7,3) en trois temps qui s'enchaînent sans arrêt :
+      // 1. 5,3-5,9 : le logo apparaît, les croissants se forment ; 2. 5,9-6,7 : ils vivent, tournent et s'écartent ;
+      // 3. 6,7-7,3 : la lumière dorée traverse, les particules se dispersent, puis le fond bleu.
+      // Fond : la mosaïque remplit l'écran puis avance en continu, sans saut ni rotation
+      // Fond : la mosaïque reste en plein écran, immobile, derrière le voile sombre
+      tl.fromTo("#s5-dim", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 8.1);
+      // Vie des particules : le temps u avance en continu pendant toute la transition
+      tl.to(st, { u: 2.1, duration: 2.1, ease: "none", onUpdate: draw }, 8.4);
+      tl.to(st, { form: 1, duration: 0.6, ease: "power2.out", onUpdate: draw }, 8.4);
+      tl.to(st, { disp: 1, duration: 0.6, ease: "power2.in", onUpdate: draw }, 9.8);
+      // Les croissants : apparition, puis ils s'écartent et grandissent en restant dans l'écran
+      tl.fromTo(["#s5-cl", "#s5-cr"], { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.3, ease: "power1.out", immediateRender: false }, 8.4);
+      tl.to("#s5-cl", { x: -110, scale: 1.1, duration: 1.4, ease: "sine.inOut" }, 8.75);
+      tl.to("#s5-cr", { x: 110, scale: 1.1, duration: 1.4, ease: "sine.inOut" }, 8.75);
+      tl.to(["#s5-cl", "#s5-cr"], { opacity: 0, duration: 0.3, ease: "power1.in" }, 10.15);
+      // Logo plus petit pendant la transition (60 % de sa taille finale), net, qui grandit doucement
+      tl.fromTo("#s5-mini", { opacity: 0, scale: 0.45, filter: "drop-shadow(0px 0px 0px rgba(255,255,255,0))" }, { opacity: 1, scale: 0.6, filter: "drop-shadow(0px 0px 12px rgba(255,255,255,0.4))", duration: 0.35, ease: "power3.out", immediateRender: false }, 8.4);
+      tl.to("#s5-mini", { scale: 0.66, duration: 1.0, ease: "none" }, 8.75);
+      // La lumière dorée balaie l'écran en diagonale (de bas à droite vers haut à gauche) et découvre le fond bleu derrière elle :
+      // la zone déjà balayée devient le fond de la scène 6, sans coupure ni flash.
+      var NX = 0.5, NY = 0.866, TX = 0.866, TY = -0.5;
+      function wipe(d) {
+        // région où la projection sur la normale du faisceau dépasse d (côté déjà balayé)
+        function pt(u, v) { return (960 + NX * v + TX * u).toFixed(1) + "px " + (540 + NY * v + TY * u).toFixed(1) + "px"; }
+        document.getElementById("s5-end").style.clipPath = "polygon(" + pt(-3000, d) + "," + pt(3000, d) + "," + pt(3000, 3000) + "," + pt(-3000, 3000) + ")";
+      }
+      wipe(3000);
+      var bm = { y: 980 };
+      tl.set("#s5-end", { opacity: 1 }, 9.7);
+      tl.fromTo("#s5-beamw", { opacity: 0 }, { opacity: 1, duration: 0.1, immediateRender: false }, 9.7);
+      tl.fromTo(bm, { y: 980 }, { y: -1050, duration: 0.8, ease: "power1.inOut", immediateRender: false,
+        onUpdate: function () { gsap.set("#s5-beam", { y: bm.y }); gsap.set(".s5-flare", { y: bm.y }); wipe(bm.y + 40); } }, 9.7);
+      tl.fromTo(".s5-flare", { scale: 0.6, opacity: 0 }, { scale: 1.2, opacity: 1, duration: 0.3, ease: "power1.out" }, 9.7);
+      tl.to(".s5-flare", { opacity: 0, duration: 0.25, ease: "power1.in" }, 10.25);
+      tl.to("#s5-beamw", { opacity: 0, duration: 0.15, ease: "power1.out" }, 10.4);
+      // Un seul mouvement du logo, de sa place dans la transition à sa place exacte de la scène 6
+      tl.to("#s5-mini", { scale: 1, y: -254.7, filter: "drop-shadow(0px 0px 0px rgba(255,255,255,0))", duration: 0.85, ease: "sine.inOut" }, 9.85);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["sc05"] = tl;
+    })();
+  </script>
+</template>

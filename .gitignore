@@ -1,0 +1,12 @@
+# Rendus, brouillons et mix d'écoute (trop lourds, se régénèrent)
+/*.mp4
+/*.wav
+# Caches et fichiers techniques de HyperFrames
+video/node_modules/
+video/.hyperframes/
+video/.thumbnails/
+video/.transcode-cache/
+video/.waveform-cache/
+__pycache__/
+# Dossier temporaire du rendu en cours
+.*.hf-transaction-*/
