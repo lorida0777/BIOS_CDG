@@ -2,7 +2,9 @@
 
 La version 1 (59,5 s, dans `video/`) est conservée telle quelle. La piste « Plan isométrique » est abandonnée : trop synthétique.
 
-**Idée :** un film tourné comme une publicité de cinéma. C'est la nuit de clôture d'un groupe. La ville, vue du ciel, est le groupe : chaque immeuble allumé est une entité, chaque traînée de phares est un flux. BIOS relie ces lumières une à une ; le film se termine à l'aube, quand les chiffres sont clairs.
+**Idée :** un film tourné comme une publicité de cinéma. C'est la nuit de clôture d'un groupe. La ville, vue du ciel, est le groupe : chaque immeuble allumé est une entité, chaque traînée de phares est un flux. Le film se termine à l'aube, quand les chiffres sont clairs.
+
+**Règle :** aucune ligne ni réseau qui relie les immeubles (retour du 2026-12-07 : trop « bombe atomique », pas classe). Le lien se dit par la lumière et l'étalonnage, pas par des traits.
 
 - Durée : environ 58 s, 1920 × 1080, 30 i/s
 - Images : vrais plans vidéo (Pexels), aucun bloc dessiné
@@ -17,7 +19,7 @@ La version 1 (59,5 s, dans `video/`) est conservée telle quelle. La piste « Pl
 | **Format** | Bandes noires 2,39:1 (format cinéma) pendant tout le film ; elles s'ouvrent en plein écran seulement sur le plan final. |
 | **Étalonnage** | Bleu nuit dans les ombres, orange dans les lumières : c'est le contraste classique du cinéma, et ce sont exactement les couleurs BIOS. Grain fin, vignetage léger. |
 | **Caméra** | Mouvements lents et continus : avancées douces, survols de drone, mises au point qui glissent d'un plan à l'autre, ralentis sur les gestes. |
-| **Graphismes** | Intégrés à l'image, pas posés dessus : points lumineux accrochés aux immeubles, lignes orange qui suivent les rues, titres fins en capitales espacées, révélés par un flou qui se fait net. |
+| **Graphismes** | Sobres : titres fins en capitales espacées, révélés par un flou qui se fait net ; étiquettes discrètes. Aucune ligne de connexion. |
 | **Rythme** | Lent au début (le constat), coupes sur les mots pendant la méthode, respiration à l'aube. Musique cinématique avec une montée, et un son grave (« boom ») à chaque coupe forte. |
 
 ---
@@ -42,7 +44,7 @@ La version 1 (59,5 s, dans `video/`) est conservée telle quelle. La piste « Pl
 
 | Plan | Durée | Image | Graphisme |
 |---|---|---|---|
-| 2a | 4 s | Survol de drone d'une ville de nuit (Pexels 34180809 ou 33637800). | Des repères lumineux s'allument sur six immeubles : Holding, Filiale A, Filiale B, SCI… Des pointillés gris les relient, avec des trous. |
+| 2a | 4 s | Survol de drone d'une ville de nuit (Pexels 33637800). | Les noms des entités (Holding, Filiale A, Filiale B, SCI, GIE) apparaissent en fines capitales près de quelques immeubles, sans ligne. |
 | 2b | 4 s | Traînées de phares sur une autoroute vue du ciel (Pexels 15510227). | Chaque traînée reçoit son étiquette, sur son mot : **Refacturations**, **Redevances**, **Flux intercompany**, avec un écart qui clignote (−12 400 €). |
 
 **Transition 2 → 3 : balayage de lumière.** Une traînée de phares traverse tout l'écran et fait apparaître le plan suivant derrière elle.
@@ -53,7 +55,7 @@ La version 1 (59,5 s, dans `video/`) est conservée telle quelle. La piste « Pl
 
 | Plan | Durée | Image | Graphisme |
 |---|---|---|---|
-| 3 | 6 s | Large plan aérien de la ville, la caméra s'élève lentement. | Des lignes orange partent de la Holding et relient tous les repères ; les pointillés gris disparaissent ; la ville semble s'allumer en orange. Le logo BIOS apparaît dans le ciel, au-dessus de l'horizon. |
+| 3 | 6 s | Large plan aérien de la ville, la caméra s'élève lentement. | L'étalonnage passe du bleu froid à une lumière chaude : la ville s'éclaire d'un coup. Le logo BIOS apparaît dans le ciel, au-dessus de l'horizon. |
 
 **Transition 3 → 4 : bascule de mise au point.** La caméra descend vers une fenêtre de bureau ; le reflet de la ville dans la vitre devient flou, et derrière la vitre, net, un contrôleur de gestion devant ses écrans.
 
@@ -80,19 +82,17 @@ Un montage de cinq gros plans, une coupe nette sur chaque verbe. Le verbe s'affi
 | Plan | Durée | Image | Graphisme |
 |---|---|---|---|
 | 5a | 6 s | La ville en accéléré, de la nuit vers l'aube (Pexels 34432727). | Les trois types de groupes apparaissent l'un après l'autre en titres fins. |
-| 5b | 7 s | Suite de l'accéléré, le ciel devient orange. | Des repères s'allument partout sur la ville, un compteur monte jusqu'à **100** : « Près de 100 entités légales accompagnées. » |
+| 5b | 7 s | Suite de l'accéléré, le ciel devient orange. | Un compteur monte jusqu'à **100**, seul sur l'image : « Près de 100 entités légales accompagnées. » |
 
 Option : si tu fournis les portraits de l'équipe contrôle de gestion, trois ou quatre apparaissent en fondu dans les fenêtres éclairées des immeubles.
 
-**Transition 5 → 6 : reflet du soleil.** Le soleil passe l'horizon, un reflet de lumière orange envahit l'écran, puis se resserre en filet orange sous le logo.
+**Transition 5 → 6 : identique à la version 1.** L'image s'assombrit, deux croissants de particules se forment autour du logo BIOS blanc, une lumière dorée balaie l'écran en diagonale et découvre le fond bleu nuit.
 
-### Scène 6 — Signature (50 → 58 s)
+### Scène 6 — Signature (50 → 58 s), identique à la version 1
 
 > « Contrôle de gestion. Vos chiffres au service de vos décisions. »
 
-| Plan | Durée | Image | Graphisme |
-|---|---|---|---|
-| 6 | 8 s | Fond bleu nuit très profond, reste de lumière orange qui s'éteint ; les bandes noires s'ouvrent. | Logo BIOS Madagascar, filet orange, slogan, signature « Du conseil à l'exécution », adresse du site. Fondu au noir. |
+Même scène que la version 1 (`video/compositions/sc06-outro.html`) : logo couleur sur bleu nuit, « Contrôle de gestion. », slogan, signature manuscrite « Du conseil à l'exécution », adresse du site, fondu au noir. Les bandes noires du format cinéma s'ouvrent pour cette scène.
 
 ---
 
