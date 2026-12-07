@@ -10,3 +10,5 @@ video/.waveform-cache/
 __pycache__/
 # Dossier temporaire du rendu en cours
 .*.hf-transaction-*/
+# Clips Pexels bruts (lourds, retéléchargeables : voir STORYBOARD-v2.md)
+video/assets/footage/pexels/

@@ -96,9 +96,28 @@ Option : si tu fournis les portraits de l'équipe contrôle de gestion, trois ou
 
 ---
 
+## Plans téléchargés (2026-12-07)
+
+12 clips HD dans `video/assets/footage/pexels/` (non versionnés, licence Pexels). Storyboard en vraies images : `storyboard/index.html`.
+
+| Plan | Pexels | Verdict |
+|---|---|---|
+| 1a, 4c | 8479056 (valeur entourée au stylo) | Retenu |
+| 2a, 3 | 33637800 (ville de nuit, drone) | Retenu |
+| 2b | 15510227 (autoroute de nuit, drone) | Retenu |
+| Transition 2 → 3 | 9299639 (traînées de phares, pose longue) | Retenu |
+| 4a | 7687972 (documents sur la table) | Retenu |
+| 4b | 7055346 (stylo entre deux montants) | Retenu, symboles « $ » à flouter |
+| 4d | 8293495 (stylo sur tableau, calculatrice) | Retenu |
+| 4e | 36418660 (analyste devant ses écrans) | Retenu en attendant un vrai tableau de bord BIOS |
+| 5a, 5b | 6182810 (lever de soleil sur la ville) | Retenu |
+| Réserve | 34432727 (ciel à l'aube, accéléré) | En réserve |
+| — | 34180809 (ville en noir et blanc) | Écarté |
+| — | 38412247 (graphiques boursiers) | Écarté, trop « trading » |
+
 ## Ce qu'il me faut pour produire
 
-1. **Ton accord pour télécharger les plans Pexels** : environ 10 clips en version HD (1080p), entre 10 et 40 Mo chacun, soit 200 à 300 Mo au total. Ils iraient dans `video/assets/footage/`. Licence Pexels : usage commercial libre, sans attribution obligatoire.
+1. ~~Accord pour télécharger les plans Pexels~~ : fait, voir ci-dessus.
 2. **Le choix de la ville** : une ville générique de nuit (proposée ici) ou, si tu en as, des images d'Antananarivo de nuit, plus fortes pour BIOS Madagascar.
 3. **La validation du script** (inchangé depuis la proposition précédente).
 4. Les portraits de l'équipe contrôle de gestion, si tu veux l'option de la scène 5.

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contrôle de gestion — v2 « Nuit de clôture » — storyboard</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #07101f; color: #d7dfeb; font-family: "Open Sans", Arial, sans-serif; line-height: 1.5; }
+  header { max-width: 1280px; margin: 0 auto; padding: 56px 32px 18px; }
+  h1 { font-family: Montserrat, Arial, sans-serif; font-weight: 300; font-size: 40px; letter-spacing: .02em; color: #fff; }
+  h1 b { font-weight: 700; color: #e87a28; }
+  .lead { margin-top: 12px; max-width: 860px; color: #9fb0c8; font-size: 16.5px; }
+  main { max-width: 1280px; margin: 0 auto; padding: 10px 32px 80px; }
+  .scene { margin-top: 46px; }
+  .sh { display: flex; align-items: baseline; gap: 14px; border-bottom: 1px solid #1f3050; padding-bottom: 10px; margin-bottom: 14px; }
+  .sh .n { font-family: Montserrat, Arial; font-weight: 700; color: #e87a28; }
+  .sh h2 { font-family: Montserrat, Arial; font-weight: 600; font-size: 22px; color: #fff; }
+  .sh .t { margin-left: auto; font-size: 13px; color: #7d8fa9; }
+  .vo { font-style: italic; color: #f3c9a3; margin-bottom: 14px; font-size: 15.5px; }
+  .shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: 16px; }
+  .shot .f { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 6px; background: #000 center / cover no-repeat; }
+  .shot .f::before, .shot .f::after { content: ""; position: absolute; left: 0; right: 0; height: 12.8%; background: #000; z-index: 3; }
+  .shot .f::before { top: 0; } .shot .f::after { bottom: 0; }
+  .cap { margin-top: 7px; font-size: 13px; color: #9fb0c8; }
+  .cap b { color: #fff; font-weight: 600; }
+  .ttl { position: absolute; z-index: 2; font-family: Montserrat, Arial; color: #fff; text-shadow: 0 2px 18px rgba(0,0,0,.6); }
+  .thin { font-weight: 300; letter-spacing: .14em; text-transform: uppercase; font-size: 15px; }
+  .big { font-weight: 600; font-size: 22px; letter-spacing: .01em; }
+  .ttl em { font-style: normal; color: #f39a4e; }
+  .verb { position: absolute; z-index: 2; left: 6%; bottom: 17%; font-family: Montserrat, Arial; color: #fff; }
+  .verb small { display: block; color: #e87a28; font-weight: 700; font-size: 12px; letter-spacing: .2em; }
+  .verb span { font-weight: 300; font-size: 30px; letter-spacing: .12em; text-transform: uppercase; }
+  svg.ov { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; }
+  .tr { margin-top: 16px; padding: 12px 16px; border-left: 3px solid #e87a28; background: #0d1a30; border-radius: 0 6px 6px 0; font-size: 14.5px; }
+  .tr b { color: #f39a4e; }
+  .end { background: radial-gradient(ellipse at 50% 60%, #24497c 0%, #193357 45%, #0b1830 100%); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
+  .end img { width: 30%; }
+  .end i { width: 6%; height: 3px; background: #e87a28; }
+  .end p { font-family: Montserrat, Arial; font-weight: 600; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: #fff; text-align: center; }
+  .note { margin-top: 50px; padding: 18px 20px; background: #0d1a30; border-radius: 8px; font-size: 14.5px; color: #9fb0c8; }
+  .note b { color: #fff; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Contrôle de gestion · v2 <b>« Nuit de clôture »</b></h1>
+  <p class="lead">Storyboard avec les vrais plans téléchargés, étalonnés bleu nuit et orange, en format cinéma (bandes noires 2,39:1). Les graphismes sont esquissés : dans le film, ils suivent la caméra et s'animent.</p>
+</header>
+<main>
+
+<section class="scene">
+  <div class="sh"><span class="n">01</span><h2>Le constat</h2><span class="t">0 → 9 s</span></div>
+  <p class="vo">« Chaque mois, vos filiales envoient leurs chiffres. Des dizaines de fichiers. Et une seule question : lesquels sont justes ? »</p>
+  <div class="shots">
+    <div class="shot"><div class="f" style="background-image:url(img/1a.jpg)"></div><p class="cap"><b>1a · 3 s</b> — Très gros plan, la mise au point glisse le long de la colonne. Ralenti.</p></div>
+    <div class="shot"><div class="f" style="background-image:url(img/1b.jpg)"><div class="ttl big" style="left:6%;top:30%;max-width:42%">Chaque mois, vos filiales envoient leurs chiffres.</div></div><p class="cap"><b>1b · 3,5 s</b> — L'homme au clavier, lente avancée vers l'écran.</p></div>
+    <div class="shot"><div class="f" style="background-image:url(img/1c.jpg)"><div class="ttl big" style="left:0;right:0;top:44%;text-align:center">Lesquels sont <em>justes</em> ?</div></div><p class="cap"><b>1c · 2,5 s</b> — L'écran se floute, une seule cellule reste nette.</p></div>
+  </div>
+  <div class="tr"><b>Raccord d'échelle →</b> la caméra entre dans la grille du tableur ; les cellules deviennent des pâtés de maisons et l'on ressort au-dessus de la ville de nuit.</div>
+</section>
+
+<section class="scene">
+  <div class="sh"><span class="n">02</span><h2>Le problème</h2><span class="t">9 → 17 s</span></div>
+  <p class="vo">« Dans un groupe, les écarts se cachent entre les entités : refacturations, redevances, flux intercompany. »</p>
+  <div class="shots">
+    <div class="shot"><div class="f" style="background-image:url(img/2a.jpg)">
+      <svg class="ov" viewBox="0 0 1280 720"><g stroke="rgba(200,210,225,.7)" stroke-width="2" stroke-dasharray="6 8" fill="none"><path d="M640 330 L330 410"/><path d="M640 330 L920 300"/><path d="M640 330 L500 520"/><path d="M640 330 L1010 470"/></g><g fill="#fff"><circle cx="640" cy="330" r="7"/><circle cx="330" cy="410" r="6"/><circle cx="920" cy="300" r="6"/><circle cx="500" cy="520" r="6"/><circle cx="1010" cy="470" r="6"/></g><g font-family="Montserrat, Arial" font-size="15" fill="#fff" letter-spacing="2"><text x="655" y="320">HOLDING</text><text x="250" y="400">FILIALE A</text><text x="935" y="290">FILIALE B</text><text x="420" y="545">SCI</text><text x="1025" y="460">GIE</text></g></svg>
+      <div class="ttl thin" style="left:6%;top:17%">Dans un groupe,</div></div><p class="cap"><b>2a · 4 s</b> — Survol de drone. Des repères s'allument sur les immeubles, reliés par des pointillés rompus.</p></div>
+    <div class="shot"><div class="f" style="background-image:url(img/2b.jpg)">
+      <svg class="ov" viewBox="0 0 1280 720"><g font-family="Montserrat, Arial" font-weight="600" font-size="16" fill="#fff"><rect x="560" y="330" width="190" height="34" rx="4" fill="rgba(232,122,40,.92)"/><text x="575" y="353">REFACTURATIONS</text><rect x="300" y="430" width="150" height="34" rx="4" fill="rgba(232,122,40,.92)"/><text x="315" y="453">REDEVANCES</text><rect x="700" y="470" width="230" height="34" rx="4" fill="rgba(232,122,40,.92)"/><text x="715" y="493">FLUX INTERCOMPANY</text><text x="770" y="560" fill="#f39a4e" font-size="20">−12 400 €</text></g></svg>
+      <div class="ttl thin" style="left:6%;top:17%">les écarts se cachent <em>entre les entités</em></div></div><p class="cap"><b>2b · 4 s</b> — Autoroute de nuit vue du ciel : chaque flux de voitures reçoit son étiquette sur son mot.</p></div>
+    <div class="shot"><div class="f" style="background-image:url(img/t23.jpg)"></div><p class="cap"><b>Transition</b> — Une traînée de phares (pose longue) balaie l'écran et découvre le plan suivant.</p></div>
+  </div>
+</section>
+
+<section class="scene">
+  <div class="sh"><span class="n">03</span><h2>BIOS relie le groupe</h2><span class="t">17 → 23 s</span></div>
+  <p class="vo">« Biosse Madagascar : nous relions les chiffres de toutes vos entités. »</p>
+  <div class="shots">
+    <div class="shot"><div class="f" style="background-image:url(img/3.jpg)">
+      <svg class="ov" viewBox="0 0 1280 720"><g stroke="#e87a28" stroke-width="3" fill="none" opacity=".95"><path d="M640 360 L300 430"/><path d="M640 360 L940 320"/><path d="M640 360 L480 540"/><path d="M640 360 L1030 480"/><path d="M640 360 L760 520"/><path d="M640 360 L200 520"/></g><g fill="#ffd9b0"><circle cx="640" cy="360" r="9"/><circle cx="300" cy="430" r="6"/><circle cx="940" cy="320" r="6"/><circle cx="480" cy="540" r="6"/><circle cx="1030" cy="480" r="6"/><circle cx="760" cy="520" r="6"/><circle cx="200" cy="520" r="6"/></g><image href="logo-bios.png" x="520" y="140" width="240" height="75"/></svg>
+      <div class="ttl thin" style="left:0;right:0;bottom:16%;text-align:center">Nous relions les chiffres de <em>toutes vos entités</em></div></div><p class="cap"><b>3 · 6 s</b> — La caméra s'élève ; des lignes orange partent de la Holding vers chaque immeuble, le logo apparaît dans le ciel.</p></div>
+  </div>
+  <div class="tr"><b>Bascule de mise au point →</b> la caméra descend vers une fenêtre ; le reflet de la ville devient flou, derrière la vitre le bureau devient net.</div>
+</section>
+
+<section class="scene">
+  <div class="sh"><span class="n">04</span><h2>La méthode</h2><span class="t">23 → 37 s</span></div>
+  <p class="vo">« Nous collectons vos données. Nous rapprochons les comptes. Nous expliquons chaque écart. Nous calculons vos refacturations. Et tout se retrouve dans vos tableaux de bord. »</p>
+  <div class="shots">
+    <div class="shot"><div class="f" style="background-image:url(img/4a.jpg)"><div class="verb"><small>01</small><span>Collecter</span></div></div><p class="cap"><b>4a · 2,5 s</b> — Documents et graphiques sur la table, travelling latéral.</p></div>
+    <div class="shot"><div class="f" style="background-image:url(img/4b.jpg)"><div class="verb"><small>02</small><span>Rapprocher</span></div></div><p class="cap"><b>4b · 2,5 s</b> — Le stylo relie deux montants. (Les « $ » seront masqués par le flou de profondeur.)</p></div>
+    <div class="shot"><div class="f" style="background-image:url(img/4c.jpg)"><div class="verb"><small>03</small><span>Expliquer</span></div></div><p class="cap"><b>4c · 2,5 s</b> — Une valeur entourée au stylo rouge.</p></div>
+    <div class="shot"><div class="f" style="background-image:url(img/4d.jpg)"><div class="verb"><small>04</small><span>Calculer</span></div></div><p class="cap"><b>4d · 2,5 s</b> — Le stylo suit un tableau, calculatrice au premier plan.</p></div>
+    <div class="shot"><div class="f" style="background-image:url(img/4e.jpg)"><div class="verb"><small>05</small><span>Piloter</span></div></div><p class="cap"><b>4e · 4 s</b> — L'analyste pointe un écran. Un vrai tableau de bord BIOS remplacera l'écran si tu en fournis un.</p></div>
+  </div>
+  <div class="tr"><b>Recul à travers la vitre →</b> la caméra s'éloigne du bureau, traverse la fenêtre et remonte au-dessus de la ville.</div>
+</section>
+
+<section class="scene">
+  <div class="sh"><span class="n">05</span><h2>La preuve</h2><span class="t">37 → 50 s</span></div>
+  <p class="vo">« Groupes multi-entités, holdings, structures complexes : près de cent entités légales déjà accompagnées. »</p>
+  <div class="shots">
+    <div class="shot"><div class="f" style="background-image:url(img/5a.jpg)"><div class="ttl thin" style="left:6%;top:30%;line-height:2">Groupes multi-entités<br>Holdings<br>Structures complexes</div></div><p class="cap"><b>5a · 6 s</b> — La ville passe de la nuit à l'aube en accéléré ; les trois titres apparaissent un à un.</p></div>
+    <div class="shot"><div class="f" style="background-image:url(img/5b.jpg)">
+      <svg class="ov" viewBox="0 0 1280 720"><g fill="#ffd9b0">
+        <circle cx="180" cy="470" r="4"/><circle cx="260" cy="455" r="4"/><circle cx="330" cy="480" r="4"/><circle cx="420" cy="460" r="4"/><circle cx="500" cy="490" r="4"/><circle cx="560" cy="465" r="4"/><circle cx="640" cy="480" r="4"/><circle cx="720" cy="458" r="4"/><circle cx="790" cy="485" r="4"/><circle cx="860" cy="462" r="4"/><circle cx="940" cy="478" r="4"/><circle cx="1010" cy="455" r="4"/><circle cx="1090" cy="482" r="4"/><circle cx="230" cy="510" r="4"/><circle cx="380" cy="520" r="4"/><circle cx="610" cy="515" r="4"/><circle cx="830" cy="520" r="4"/><circle cx="1050" cy="512" r="4"/></g></svg>
+      <div class="ttl" style="left:0;right:0;top:26%;text-align:center"><div style="font-size:64px;font-weight:300;color:#f39a4e">100</div><div class="thin">entités légales accompagnées</div></div></div><p class="cap"><b>5b · 7 s</b> — Le soleil monte ; des repères s'allument sur toute la ville, le compteur arrive à 100.</p></div>
+  </div>
+  <div class="tr"><b>Reflet du soleil →</b> le soleil passe l'horizon, son reflet orange envahit l'écran puis se resserre en filet orange sous le logo.</div>
+</section>
+
+<section class="scene">
+  <div class="sh"><span class="n">06</span><h2>Signature</h2><span class="t">50 → 58 s</span></div>
+  <p class="vo">« Contrôle de gestion. Vos chiffres au service de vos décisions. »</p>
+  <div class="shots">
+    <div class="shot"><div class="f end"><img src="logo-bios.png" alt="BIOS"><i></i><p>Contrôle de gestion.<br>Vos chiffres au service de vos <span style="color:#e87a28">décisions</span>.</p></div><p class="cap"><b>6 · 8 s</b> — Les bandes noires s'ouvrent, logo, filet, slogan, signature manuscrite et adresse du site. Fondu au noir.</p></div>
+  </div>
+</section>
+
+<div class="note"><b>Plans écartés après vérification :</b> la ville en noir et blanc (Pexels 34180809) et les graphiques boursiers (38412247), trop « trading ». <b>À surveiller :</b> l'écran de l'analyste (4e) montre des cours de bourse ; un vrai tableau de bord BIOS, flouté, serait plus juste.</div>
+</main>
+</body>
+</html>
