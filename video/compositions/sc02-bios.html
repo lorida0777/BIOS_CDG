@@ -5,8 +5,9 @@
     #s2-photo { position: absolute; top: 0; bottom: 0; right: 0; width: 1260px; overflow: hidden; clip-path: polygon(15.9% 0, 100% 0, 100% 100%, 0% 100%); background: #13284a; }
     #s2-photo-img { position: absolute; inset: 0; background: url("assets/equipe.jpg") no-repeat 50% 80% / auto 140%; }
     #s2-photo-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(25,51,87,.85) 0%, rgba(25,51,87,.15) 18%, rgba(25,51,87,0) 35%); }
-    /* Raccord avec la scène 1 : le flash orange se resserre en barre */
-    #s2-wipe { position: absolute; inset: 0; background: #e87a28; }
+    /* Raccord avec la scène 1 : le volet part de la dernière image du feu, qui se resserre en barre orange */
+    #s2-wipe { position: absolute; inset: 0; background: #e87a28 url('assets/footage/feu-fin.jpg') center / cover no-repeat; }
+    #s2-wipe-o { position: absolute; inset: 0; background: #e87a28; }
     #s2-edge { position: absolute; inset: 0; width: 1920px; height: 1080px; }
     #s2-left { position: absolute; left: 106px; top: 270px; width: 768px; }
     #s2-logo-wrap { width: 461px; }
@@ -27,7 +28,7 @@
     <div id="s2-stage">
       <div id="s2-photo"><div id="s2-photo-img"></div><div id="s2-photo-shade"></div></div>
       <svg id="s2-edge" viewBox="0 0 1920 1080" aria-hidden="true"><line id="s2-edge-line" x1="860" y1="0" x2="660" y2="1080" stroke="#E87A28" stroke-width="7"/></svg>
-      <div id="s2-wipe"></div>
+      <div id="s2-wipe"><div id="s2-wipe-o"></div></div>
       <div id="s2-left">
         <div id="s2-logo-wrap"><img id="s2-logo" src="assets/logo-bios.png" alt="BIOS" /></div>
         <div class="s2-sub" id="s2-sub"><span>M</span><span>A</span><span>D</span><span>A</span><span>G</span><span>A</span><span>S</span><span>C</span><span>A</span><span>R</span></div>
@@ -46,6 +47,7 @@
       // L'arête orange est déjà là (raccord avec la scène 1) ; le masque s'ouvre depuis l'arête vers la droite
       // Le flash orange de la scène 1 se replie sur l'arête oblique, puis le masque photo s'ouvre depuis l'arête
       tl.fromTo("#s2-wipe", { clipPath: "polygon(0px 0px, 1920px 0px, 1920px 1080px, 0px 1080px)" }, { clipPath: "polygon(856px 0px, 864px 0px, 664px 1080px, 656px 1080px)", duration: 0.9, ease: "expo.inOut" }, 0);
+      tl.fromTo("#s2-wipe-o", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power2.in" }, 0.2);   // le feu devient orange en se resserrant
       tl.to("#s2-wipe", { opacity: 0, duration: 0.01 }, 0.92);
       tl.fromTo("#s2-edge-line", { opacity: 0 }, { opacity: 1, duration: 0.01 }, 0.9);
       tl.fromTo("#s2-photo", { clipPath: "polygon(15.9% 0%, 15.9% 0%, 0% 100%, 0% 100%)" }, { clipPath: "polygon(15.9% 0%, 100% 0%, 100% 100%, 0% 100%)", duration: 1.2, ease: "expo.out" }, 0.75);

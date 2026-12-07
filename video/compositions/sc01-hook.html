@@ -3,7 +3,10 @@
     #root { position: absolute; inset: 0; overflow: hidden; background: #193357; color: #fff; }
     .s1-abs { position: absolute; inset: 0; }
     /* Fond : marine BIOS, plus clair au centre */
-    #s1-bg { background: radial-gradient(ellipse 75% 70% at 50% 38%, #24497c 0%, #193357 42%, #0f2140 75%, #0b1830 100%); }
+    /* Fond : la vidéo (tableur Excel), teintée bleu nuit BIOS pour que le texte reste lisible */
+    #s1-bg { background: linear-gradient(90deg, rgba(11,24,48,.9) 0%, rgba(11,24,48,.78) 35%, rgba(15,33,64,.3) 58%, rgba(15,33,64,.12) 100%); }
+    #s1-bokeh { display: none; }
+    #s1-net { opacity: .55; }
     #s1-world { position: absolute; inset: 0; }
     .s1-bokeh { position: absolute; border-radius: 50%; }
     #s1-net { width: 1920px; height: 1080px; }
@@ -15,12 +18,12 @@
     #s1-horizon { position: absolute; left: 0; right: 0; top: 973px; height: 3px; background: linear-gradient(90deg, rgba(111,143,191,0) 0%, rgba(111,143,191,.55) 18%, rgba(232,122,40,.95) 50%, rgba(111,143,191,.55) 80%, rgba(232,122,40,.9) 100%); }
     #s1-horizon-glow { position: absolute; left: 0; right: 0; top: 900px; height: 180px; background: radial-gradient(ellipse 40% 50% at 50% 42%, rgba(232,122,40,.22) 0%, rgba(232,122,40,0) 70%), radial-gradient(ellipse 30% 45% at 100% 42%, rgba(232,122,40,.3) 0%, rgba(232,122,40,0) 70%); }
     #s1-floor { position: absolute; left: 0; right: 0; top: 976px; bottom: 0; background: linear-gradient(180deg, rgba(36,73,124,.35), rgba(11,24,48,0)); }
-    #s1-vign { background: radial-gradient(ellipse at 50% 45%, transparent 45%, rgba(5,12,28,.6) 100%); }
-    #s1-title { position: absolute; left: 0; right: 0; top: 520px; text-align: center; font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 74px; line-height: 1.1; letter-spacing: -.01em; text-shadow: 0 4px 30px rgba(5,12,28,.6); }
-    #s1-title .w { display: inline-block; margin: 0 .22em; }
+    #s1-vign { background: radial-gradient(ellipse at 65% 45%, transparent 50%, rgba(5,12,28,.45) 100%); }
+    #s1-title { position: absolute; left: 0; right: 0; top: 420px; text-align: center; font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 54px; line-height: 1.1; letter-spacing: -.01em; text-shadow: 0 4px 30px rgba(5,12,28,.6); }
+    #s1-title .row { display: block; margin-bottom: 24px; }
+    #s1-title .w { display: inline-block; margin: 0 .55em; }
     #s1-title .ic { display: inline-block; width: .62em; height: .62em; margin-right: .22em; vertical-align: -.02em; }
-    #s1-next em { font-style: normal; color: #e87a28; }
-    #s1-title em { font-style: normal; color: #e87a28; }
+        #s1-title em { font-style: normal; color: #e87a28; }
     #s1-next { position: absolute; left: 0; right: 0; top: 728px; text-align: center; font-family: "Open Sans", sans-serif; font-weight: 400; font-size: 42px; color: rgba(255,255,255,.92); text-shadow: 0 2px 20px rgba(5,12,28,.6); }
     /* Données : chiffres et mini-graphiques posés sur le réseau */
     #s1-data { position: absolute; inset: 0; }
@@ -30,26 +33,40 @@
     .s1-d small { font-size: .62em; font-weight: 500; letter-spacing: .08em; color: rgba(201,211,224,.7); margin-right: .45em; }
     .s1-g { position: absolute; }
     #s1-flash { background: radial-gradient(circle at 50% 31.5%, #fff1e0 0%, #f39a4e 18%, #e87a28 45%); }
+
+    /* Scène 1 v2 : la vidéo d'abord. Réseau discret décalé vers la fenêtre, plus de chiffres */
+    #s1-data { display: none; }
+    #s1-net { opacity: .32; transform: translate(-560px, -170px); }
+    /* 2. Les questions à gauche, l'ordinateur reste visible à droite */
+    #s1-title { left: 120px !important; right: auto !important; width: 860px; top: 300px !important; text-align: left !important; font-size: 50px !important; }
+    #s1-title .row { margin-bottom: 26px !important; }
+    #s1-title .w { display: block !important; margin: 0 !important; position: relative; padding-left: 1.05em; }
+    #s1-title .ic { position: absolute; left: 0; top: .22em; width: .7em !important; height: .7em !important; margin: 0 !important; }
+    /* Transition « feuille froissée » */
+    #s1-sheet { position: absolute; inset: -60px; background: radial-gradient(ellipse at 50% 45%, #f39a4e 0%, #e87a28 55%); }
+    #s1-crease { position: absolute; inset: 0; width: 100%; height: 100%; }
   </style>
   <div id="root" data-composition-id="sc01" data-width="1920" data-height="1080">
+    <video id="s1-vid" class="clip" src="assets/footage/excel-1080.mp4" muted playsinline data-start="0" data-duration="10.1" style="position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover"></video>
+    <video id="s1-burn" class="clip" data-hf-media-start-basis="local" src="assets/footage/excel-feu.mp4" muted playsinline data-start="8.0" data-duration="2.1" style="position:absolute;left:0;top:0;width:1920px;height:1080px"></video>
     <div id="s1-bg" class="s1-abs"></div>
     <div id="s1-world">
       <div id="s1-bokeh" class="s1-abs"></div>
-      <svg id="s1-net" class="s1-abs" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
+      <svg id="s1-net" class="s1-abs" viewBox="0 0 1920 1080" aria-hidden="true" />
       <div id="s1-data">
-        <div class="s1-d o" id="s1-n1" style="left:250px;top:150px;font-size:26px">+12,4 %</div>
-        <div class="s1-d s1-chip" id="s1-n2" style="left:1290px;top:118px;font-size:20px"><small>FILIALE A</small>1 248 650 €</div>
-        <div class="s1-d s1-chip" id="s1-n3" style="left:470px;top:420px;font-size:18px"><small>HOLDING</small>32,6 %</div>
-        <div class="s1-d s1-chip" id="s1-n4" style="left:1400px;top:430px;font-size:18px"><small>SCI</small>18,2 %</div>
-        <div class="s1-d" id="s1-n5" style="left:110px;top:330px;font-size:20px"><small>GIE</small>×3,1</div>
+        <div class="s1-d o" id="s1-n1" data-layout-allow-occlusion="" style="left:250px;top:150px;font-size:26px">+12,4 %</div>
+        <div class="s1-d s1-chip" id="s1-n2" style="left:1290px;top:118px;font-size:20px"><small>CA</small>1 248 650 €</div>
+        <div class="s1-d s1-chip" id="s1-n3" style="left:470px;top:330px;font-size:18px"><small>MARGE</small>32,6 %</div>
+        <div class="s1-d s1-chip" id="s1-n4" style="left:1400px;top:430px;font-size:18px"><small>EBITDA</small>18,2 %</div>
+        <div class="s1-d" id="s1-n5" style="left:110px;top:330px;font-size:20px"><small>ROI</small>×3,1</div>
         <div class="s1-d o" id="s1-n6" style="left:1690px;top:250px;font-size:22px">−4,1 %</div>
         <div class="s1-d" id="s1-n7" style="left:700px;top:120px;font-size:16px"><small>TRÉSORERIE</small>+215 k€</div>
-        <div class="s1-d s1-chip" id="s1-n8" style="left:180px;top:830px;font-size:18px"><small>ENTITÉ 12</small>−8 %</div>
-        <div class="s1-d o" id="s1-n9" style="left:1560px;top:840px;font-size:21px">+27 %</div>
-        <svg class="s1-g" id="s1-spark" style="left:300px;top:225px" width="190" height="70" viewBox="0 0 190 70" aria-hidden="true"><path id="s1-spark-l" pathLength="1" d="M4 60 L30 48 L52 54 L78 36 L102 42 L126 24 L150 30 L186 8" fill="none" stroke="#F39A4E" stroke-width="3" stroke-linecap="butt" stroke-linejoin="round" stroke-dasharray="1" stroke-dashoffset="1"/><circle id="s1-spark-d" cx="186" cy="8" r="5" fill="#F39A4E"/></svg>
-        <svg class="s1-g" id="s1-bars" style="left:1500px;top:300px" width="150" height="90" viewBox="0 0 150 90" aria-hidden="true"><g fill="rgba(160,186,224,.75)"><rect class="s1-bar" x="4" y="50" width="20" height="38" rx="2"/><rect class="s1-bar" x="32" y="38" width="20" height="50" rx="2"/><rect class="s1-bar" x="60" y="44" width="20" height="44" rx="2"/><rect class="s1-bar" x="88" y="22" width="20" height="66" rx="2"/></g><rect class="s1-bar" x="116" y="4" width="20" height="84" rx="2" fill="#E87A28"/></svg>
-        <svg class="s1-g" id="s1-donut" style="left:640px;top:270px" width="84" height="84" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="32" fill="none" stroke="rgba(160,186,224,.3)" stroke-width="9"/><circle id="s1-donut-a" cx="42" cy="42" r="32" fill="none" stroke="#E87A28" stroke-width="9" stroke-dasharray="201.06 201.06" stroke-dashoffset="201.06" transform="rotate(-90 42 42)"/><text x="42" y="48" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="700" font-size="17" fill="#fff">72%</text></svg>
-        <svg class="s1-g" id="s1-spark2" style="left:1180px;top:790px" width="200" height="60" viewBox="0 0 200 60" aria-hidden="true"><path id="s1-spark2-l" pathLength="1" d="M4 40 L28 34 L50 44 L76 26 L100 32 L124 18 L148 24 L172 12 L196 16" fill="none" stroke="rgba(220,231,246,.8)" stroke-width="2.5" stroke-linecap="butt" stroke-linejoin="round" stroke-dasharray="1" stroke-dashoffset="1"/></svg>
+        <div class="s1-d s1-chip" id="s1-n8" style="left:180px;top:830px;font-size:18px"><small>KPI</small>98 %</div>
+        <div class="s1-d o" id="s1-n9" data-layout-allow-occlusion="" style="left:1560px;top:840px;font-size:21px">+27 %</div>
+        <svg class="s1-g" id="s1-spark" style="left:300px;top:225px" width="190" height="70" viewBox="0 0 190 70" aria-hidden="true"><path id="s1-spark-l" pathLength="1" d="M4 60 L30 48 L52 54 L78 36 L102 42 L126 24 L150 30 L186 8" fill="none" stroke="#F39A4E" stroke-width="3" stroke-linecap="butt" stroke-linejoin="round" stroke-dasharray="1" stroke-dashoffset="1" /><circle id="s1-spark-d" cx="186" cy="8" r="5" fill="#F39A4E" /></svg>
+        <svg class="s1-g" id="s1-bars" style="left:1500px;top:300px" width="150" height="90" viewBox="0 0 150 90" aria-hidden="true"><g fill="rgba(160,186,224,.75)"><rect class="s1-bar" x="4" y="50" width="20" height="38" rx="2" /><rect class="s1-bar" x="32" y="38" width="20" height="50" rx="2" /><rect class="s1-bar" x="60" y="44" width="20" height="44" rx="2" /><rect class="s1-bar" x="88" y="22" width="20" height="66" rx="2" /></g><rect class="s1-bar" x="116" y="4" width="20" height="84" rx="2" fill="#E87A28" /></svg>
+        <svg class="s1-g" id="s1-donut" style="left:640px;top:270px" width="84" height="84" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="32" fill="none" stroke="rgba(160,186,224,.3)" stroke-width="9" /><circle id="s1-donut-a" cx="42" cy="42" r="32" fill="none" stroke="#E87A28" stroke-width="9" stroke-dasharray="201.06 201.06" stroke-dashoffset="201.06" transform="rotate(-90 42 42)" /><text x="42" y="48" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="700" font-size="17" fill="#fff">72%</text></svg>
+        <svg class="s1-g" id="s1-spark2" style="left:1180px;top:790px" width="200" height="60" viewBox="0 0 200 60" aria-hidden="true"><path id="s1-spark2-l" pathLength="1" d="M4 40 L28 34 L50 44 L76 26 L100 32 L124 18 L148 24 L172 12 L196 16" fill="none" stroke="rgba(220,231,246,.8)" stroke-width="2.5" stroke-linecap="butt" stroke-linejoin="round" stroke-dasharray="1" stroke-dashoffset="1" /></svg>
       </div>
     </div>
     <div id="s1-flare-tl" class="s1-flare"></div>
@@ -58,9 +75,8 @@
     <div id="s1-floor"></div>
     <div id="s1-horizon"></div>
     <div id="s1-vign" class="s1-abs"></div>
-    <div id="s1-title" class="clip" data-start="1.0" data-duration="7.9" data-var-text="hook_title"><span class="w" id="s1-w1"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#E87A28" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="9" width="7" height="12.5" rx="1"/><rect x="11" y="3" width="10.5" height="18.5" rx="1"/><path d="M5 12.5h2M5 16h2M14 6.5h4.5M14 10h4.5M14 13.5h4.5M14 17h4.5"/></svg>Plusieurs entités.</span><span class="w" id="s1-w2"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#E87A28" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="3" width="6" height="6" rx="1"/><rect x="15.5" y="5" width="6" height="6" rx="1"/><rect x="6" y="15" width="6" height="6" rx="1"/><path d="M8.5 6.5l7 1M10 15l6.5-4" stroke-dasharray="2 2.5"/></svg>Des chiffres dispersés.</span></div>
-    <div id="s1-next" class="clip" data-start="5.4" data-duration="3.5">Une vision groupe qui vous <em>échappe&nbsp;?</em></div>
-    <div id="s1-flash" class="s1-abs"></div>
+    <div id="s1-title" class="clip" data-start="1.0" data-duration="9.1" data-var-text="hook_title"><span class="row"><span class="w" id="s1-w1"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#E87A28" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="9" width="7" height="12.5" rx="1"/><rect x="11" y="3" width="10.5" height="18.5" rx="1"/><path d="M5 12.5h2M5 16h2M14 6.5h4.5M14 10h4.5M14 13.5h4.5M14 17h4.5"/></svg>Plusieurs <em>entités</em>.</span></span><span class="row"><span class="w" id="s1-w2"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#E87A28" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="3" width="6" height="6" rx="1"/><rect x="15.5" y="5" width="6" height="6" rx="1"/><rect x="6" y="15" width="6" height="6" rx="1"/><path d="M8.5 6.5l7 1M10 15l6.5-4" stroke-dasharray="2 2.5"/></svg>Des chiffres <em>dispersés</em>.</span></span><span class="row"><span class="w" id="s1-w3"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#E87A28" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.5 9h17M3.5 15h17M12 3c-2.8 3-2.8 15 0 18M12 3c2.8 3 2.8 15 0 18"/></svg>Une vision groupe qui vous <em>échappe</em>&nbsp;?</span></span></div>
+    <div id="s1-flash" class="s1-abs"><div id="s1-sheet"><svg id="s1-crease" viewBox="0 0 1920 1080" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke-linecap="round"><path d="M-40 260 L520 380 L980 210 L1460 420 L1980 300" stroke="rgba(255,220,180,.55)" stroke-width="3" /><path d="M-40 640 L430 560 L860 720 L1320 600 L1980 760" stroke="rgba(150,60,10,.35)" stroke-width="3" /><path d="M520 380 L430 560 L560 1120" stroke="rgba(255,220,180,.45)" stroke-width="2.5" /><path d="M980 210 L860 720 L940 1120" stroke="rgba(150,60,10,.3)" stroke-width="2.5" /><path d="M1460 420 L1320 600 L1520 1120" stroke="rgba(255,220,180,.4)" stroke-width="2.5" /><path d="M520 380 L640 -40 M1460 420 L1600 -40" stroke="rgba(150,60,10,.28)" stroke-width="2" /></g></svg></div></div>
   </div>
   <script>
     (function () {
@@ -110,9 +126,11 @@
 
       var tl = gsap.timeline({ paused: true });
       tl.fromTo("#s1-bg", { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "power2.out" }, 0);
-      tl.fromTo("#s1-bokeh", { opacity: 0, x: -30 }, { opacity: 1, x: 30, duration: 8.9, ease: "sine.inOut" }, 0);
-      // Légère poussée caméra continue
-      tl.fromTo("#s1-world", { scale: 1, transformOrigin: "960px 340px" }, { scale: 1.06, transformOrigin: "960px 340px", duration: 7.9, ease: "power1.inOut" }, 0);
+      tl.fromTo("#s1-bokeh", { opacity: 0, x: -30 }, { opacity: 1, x: 30, duration: 10.1, ease: "sine.inOut" }, 0);
+      // Vidéo de fond : lente poussée, elle s'efface dans la plongée finale
+      tl.fromTo("#s1-vid", { scale: 1.0 }, { scale: 1.08, duration: 10.1, ease: "none" }, 0);
+            // Légère poussée caméra continue
+      tl.fromTo("#s1-world", { scale: 1, transformOrigin: "960px 340px" }, { scale: 1.06, transformOrigin: "960px 340px", duration: 9.1, ease: "power1.inOut" }, 0);
       // Convergence du réseau
       tl.fromTo("#s1-cloud", { scale: 1.4, opacity: 0, svgOrigin: "960 340" }, { scale: 1, opacity: 1, svgOrigin: "960 340", duration: 3.2, ease: "power2.out" }, 0);
       tl.fromTo("#s1-blue circle, #s1-orange circle", { opacity: 0 }, { opacity: 1, duration: 0.5, stagger: { each: 0.006, from: "edges" }, ease: "power1.out" }, 0.15);
@@ -125,7 +143,7 @@
       order.forEach(function (id, k) {
         tl.fromTo(id, { opacity: 0, y: 14 }, { opacity: 0.42, y: 0, duration: 0.8, ease: "power2.out" }, 0.7 + k * 0.17);
       });
-      tl.fromTo("#s1-data", { y: 0 }, { y: -18, duration: 7.9, ease: "none" }, 0);
+      tl.fromTo("#s1-data", { y: 0 }, { y: -18, duration: 9.1, ease: "none" }, 0);
       tl.fromTo("#s1-spark-l", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.0, ease: "power2.out" }, 0.9);
       tl.fromTo("#s1-spark-d", { scale: 0, svgOrigin: "186 8" }, { scale: 1, svgOrigin: "186 8", duration: 0.4, ease: "back.out(3)" }, 1.8);
       tl.fromTo("#s1-donut-a", { strokeDashoffset: 201.06 }, { strokeDashoffset: 56.3, duration: 1.1, ease: "power2.out" }, 1.45);
@@ -137,16 +155,22 @@
       tl.fromTo("#s1-horizon", { scaleX: 0, transformOrigin: "50% 50%" }, { scaleX: 1, duration: 1.4, ease: "power2.inOut" }, 0.5);
       tl.fromTo(["#s1-horizon-glow", "#s1-floor"], { opacity: 0 }, { opacity: 1, duration: 1.2, ease: "power2.out" }, 1.0);
       // Titre mot à mot, puis immobile
-      [["#s1-w1", 1.0], ["#s1-w2", 3.05]].forEach(function (w) {
-        tl.fromTo(w[0], { opacity: 0, y: 46, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.8, ease: "expo.out" }, w[1]);
+      var W = [["#s1-w1", 1.05], ["#s1-w2", 3.07], ["#s1-w3", 5.4]];
+      W.forEach(function (w, i) {
+        tl.fromTo(w[0], { opacity: 0, x: -36, filter: "blur(8px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.8, ease: "expo.out" }, w[1]);
+        // la question précédente s'efface à 40 % quand la suivante arrive
+        if (i > 0) tl.to(W[i - 1][0], { opacity: 0.4, duration: 0.5, ease: "power2.out" }, w[1]);
       });
-      tl.fromTo("#s1-next", { opacity: 0 }, { opacity: 1, duration: 0.7, ease: "power2.out" }, 5.4);
-      // Sortie : la caméra plonge dans le noyau, qui envahit l'image en flash orange (raccord scène 2)
-      tl.to(["#s1-title", "#s1-next"], { opacity: 0, y: -24, duration: 0.35, ease: "power3.in" }, 7.9);
-      tl.to(["#s1-data", "#s1-bokeh", "#s1-flare-tl", "#s1-flare-br", "#s1-horizon", "#s1-horizon-glow", "#s1-floor"], { opacity: 0, duration: 0.45, ease: "power3.in" }, 7.85);
-      tl.to("#s1-world", { scale: 7, transformOrigin: "960px 340px", duration: 1.0, ease: "power3.in" }, 7.9);
-      tl.to("#s1-halo-c", { scale: 3, svgOrigin: "960 340", duration: 0.9, ease: "power3.in" }, 7.95);
-      tl.fromTo("#s1-flash", { opacity: 0, scale: 0.15, transformOrigin: "50% 31.5%" }, { opacity: 1, scale: 1, transformOrigin: "50% 31.5%", duration: 0.55, ease: "power2.in" }, 8.3);
+      // Sortie « feuille froissée » : une boule de papier part de son bureau, fonce vers la caméra,
+      // couvre l'image puis se déplie en page orange (raccord avec le fond orange de la scène 2)
+      tl.set("#s1-flash", { opacity: 0 }, 0);
+      tl.to("#s1-title", { opacity: 0, x: -40, duration: 0.35, ease: "power3.in" }, 7.65);
+      tl.to(["#s1-bokeh", "#s1-flare-tl", "#s1-flare-br", "#s1-horizon", "#s1-horizon-glow", "#s1-floor", "#s1-world"], { opacity: 0, duration: 0.4, ease: "power2.in" }, 7.65);
+      // Transition « boule de feu » : la boule de feu naît sur le clavier, grossit et embrase l'écran ; la scène 2 la resserre en barre orange
+      tl.set("#s1-crease", { opacity: 0 }, 0);
+      // la vidéo excel-feu.mp4 (outils/femme_brule.py, T0 = 8,0 s, zoom 1,0634) contient déjà le voile bleu nuit : on retire celui de la page
+      tl.set(["#s1-bg", "#s1-vign"], { opacity: 0 }, 8.0);
+      // pas d'écran orange : la scène 1 finit sur le feu, que la scène 2 resserre en barre orange
       window.__timelines = window.__timelines || {};
       window.__timelines["sc01"] = tl;
     })();
