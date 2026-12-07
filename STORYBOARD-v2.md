@@ -1,132 +1,106 @@
-# Contrôle de gestion — version 2 : storyboard et script
+# Contrôle de gestion — version 2 « Nuit de clôture » : découpage cinéma
 
-La version 1 (59,5 s, dans `video/`) est conservée telle quelle. Cette version 2 raconte la même offre autrement.
+La version 1 (59,5 s, dans `video/`) est conservée telle quelle. La piste « Plan isométrique » est abandonnée : trop synthétique.
 
-**Idée :** dans un groupe, les chiffres sont éparpillés entre les entités. BIOS les relie, les vérifie et en fait une seule vision. Visuellement, **le groupe devient une ville en 3D isométrique** : la méthode BIOS en relie les bâtiments un à un jusqu'au tableau de bord.
+**Idée :** un film tourné comme une publicité de cinéma. C'est la nuit de clôture d'un groupe. La ville, vue du ciel, est le groupe : chaque immeuble allumé est une entité, chaque traînée de phares est un flux. BIOS relie ces lumières une à une ; le film se termine à l'aube, quand les chiffres sont clairs.
 
-- Durée : environ 58 s, 1920 × 1080, 6 scènes
-- Voix : Ariane (fr-CH), une prise par scène, comme la version 1
-- Style : **« Plan isométrique »** (nouveau, voir plus bas), police Montserrat / Open Sans
-- Storyboard dessiné : `storyboard/index.html` (deux images par scène, voix et transition)
-- Règle : ce que dit la voix est écrit à l'écran au même moment
+- Durée : environ 58 s, 1920 × 1080, 30 i/s
+- Images : vrais plans vidéo (Pexels), aucun bloc dessiné
+- Voix : Ariane (fr-CH), une prise par scène ; le script ne change pas
 
 ---
 
-## Script complet (voix off)
+## Le langage cinéma
 
-| # | Voix off | Durée estimée |
-|---|---|---|
-| 1 | « Chaque mois, vos filiales envoient leurs chiffres. Des dizaines de fichiers. Et une seule question : lesquels sont justes ? » | 7 s |
-| 2 | « Dans un groupe, les écarts se cachent entre les entités : refacturations, redevances, flux intercompany. » | 6,5 s |
-| 3 | « Biosse Madagascar : nous relions les chiffres de toutes vos entités. » | 4,5 s |
-| 4 | « Nous collectons vos données. Nous rapprochons les comptes. Nous expliquons chaque écart. Nous calculons vos refacturations. Et tout se retrouve dans vos tableaux de bord. » | 11 s |
-| 5 | « Groupes multi-entités, holdings, structures complexes : près de cent entités légales déjà accompagnées. » | 6,5 s |
-| 6 | « Contrôle de gestion. Vos chiffres au service de vos décisions. » | 5 s |
-
-Environ 130 mots, soit 40 s de voix sur 58 s de film.
+| | Choix |
+|---|---|
+| **Format** | Bandes noires 2,39:1 (format cinéma) pendant tout le film ; elles s'ouvrent en plein écran seulement sur le plan final. |
+| **Étalonnage** | Bleu nuit dans les ombres, orange dans les lumières : c'est le contraste classique du cinéma, et ce sont exactement les couleurs BIOS. Grain fin, vignetage léger. |
+| **Caméra** | Mouvements lents et continus : avancées douces, survols de drone, mises au point qui glissent d'un plan à l'autre, ralentis sur les gestes. |
+| **Graphismes** | Intégrés à l'image, pas posés dessus : points lumineux accrochés aux immeubles, lignes orange qui suivent les rues, titres fins en capitales espacées, révélés par un flou qui se fait net. |
+| **Rythme** | Lent au début (le constat), coupes sur les mots pendant la méthode, respiration à l'aube. Musique cinématique avec une montée, et un son grave (« boom ») à chaque coupe forte. |
 
 ---
 
-## Nouveau style : « Plan isométrique »
-
-Le groupe du client devient une petite ville en 3D isométrique (vue de dessus, à 30°) : chaque entité est un bâtiment, chaque flux une route. La caméra survole la maquette en un seul plan continu.
-
-| | Version 1 | Version 2 |
-|---|---|---|
-| Fond | Bleu nuit, réseau lumineux | Papier clair (#f4f1ea), sol quadrillé |
-| Objets | Cartes plates, photos | Volumes isométriques blancs, arêtes bleu nuit, ombres douces |
-| Orange | Accent sur les titres | Réservé à ce qui compte : écarts, liens créés par BIOS, chiffres clés |
-| Caméra | Plans successifs | Un seul plan : travellings, arcs, plongées, reculs |
-| Fin | Logo sur bleu nuit | Logo qui sort du sol, fond papier uni |
-
-## Nouvelles transitions
-
-| Raccord | Transition | Ce qui se passe |
-|---|---|---|
-| 1 → 2 | **Plongée dans la cellule** | La caméra entre dans l'écran du portable, puis dans une cellule orange du tableur ; la cellule bascule à 30° et devient le sol de la ville. |
-| 2 → 3 | **Travelling en arc** | La caméra tourne d'un quart de tour autour de la maquette en s'élevant ; les étiquettes restent face caméra. |
-| 3 → 4 | **Rangement de la maquette** | Les bâtiments s'enfoncent dans le sol comme des touches ; les routes orange fusionnent en une seule ligne, la chaîne de la méthode. |
-| 4 → 5 | **Dépliage** | Le plot « Piloter » se lève, pivote de 90° et s'ouvre en tableau de bord face caméra. |
-| 5 → 6 | **Grand recul puis vague** | Le tableau de bord redevient un bâtiment orange au milieu de 100 entités ; tout s'aplatit en vague depuis le centre. |
-| Fin | **Le logo sort du sol** | Le damier s'efface, le logo monte comme un dernier bâtiment, fondu au noir sur la dernière seconde. |
-
-Aucun fondu simple, aucune boule de feu, aucun flash : chaque raccord transforme un objet de la scène en objet de la suivante.
-
----
-
-## Storyboard
+## Découpage plan par plan
 
 ### Scène 1 — Le constat (0 → 9 s)
 
-| | |
-|---|---|
-| **Visuel** | Le clip Excel de la version 1 (homme au clavier, étalonné bleu nuit). La caméra avance lentement vers l'écran du portable. |
-| **À l'écran** | À gauche, sur le voile bleu : « Chaque mois, vos filiales envoient leurs chiffres. » puis « Des dizaines de fichiers. » Au même moment, de petites icônes de fichiers Excel tombent autour du portable, de plus en plus nombreuses. |
-| **Fin de scène** | « Lesquels sont justes ? » en grand, le mot **justes** en orange. |
-| **Transition** | Plongée dans la cellule : la caméra entre dans l'écran du portable puis dans une cellule orange, qui bascule à 30° et devient le sol de la ville. |
-| **Sons** | Clics de clavier discrets, un « pop » par fichier qui tombe, un souffle sur la plongée. |
+> « Chaque mois, vos filiales envoient leurs chiffres. Des dizaines de fichiers. Et une seule question : lesquels sont justes ? »
+
+| Plan | Durée | Image | Graphisme |
+|---|---|---|---|
+| 1a | 3 s | Très gros plan sur un tableur imprimé, mise au point qui glisse le long d'une colonne de chiffres (Pexels 8479056). | — |
+| 1b | 3,5 s | L'homme au clavier, déjà utilisé en version 1 (Pexels 8478748), lente avancée vers l'écran. | « Chaque mois, vos filiales envoient leurs chiffres. » en titre fin, à gauche. |
+| 1c | 2,5 s | Gros plan sur l'écran du tableur, flou ; une seule cellule reste nette. | « Lesquels sont **justes** ? » |
+
+**Transition 1 → 2 : raccord d'échelle.** La caméra entre dans la grille du tableur ; les cellules deviennent des pâtés de maisons, les lignes deviennent des rues : on sort par le haut, au-dessus de la ville de nuit.
 
 ### Scène 2 — Le problème (9 → 17 s)
 
-| | |
-|---|---|
-| **Visuel** | Les cellules envolées se posent sur le fond bleu nuit et deviennent les entités du groupe : une vingtaine de petites cartes (Holding, Filiale A, Filiale B, SCI, GIE…) dispersées, sans lien entre elles. |
-| **À l'écran** | « Dans un groupe, les écarts se cachent entre les entités. » Puis trois étiquettes orange apparaissent sur des liens rompus entre les cartes, chacune sur son mot : **Refacturations**, **Redevances**, **Flux intercompany**. Sur chaque lien, un petit écart chiffré clignote (−12 400 €, +3 % …). |
-| **Transition** | Travelling en arc : la caméra tourne d'un quart de tour autour de la maquette et s'élève. |
-| **Sons** | Un son sourd par étiquette d'écart. |
+> « Dans un groupe, les écarts se cachent entre les entités : refacturations, redevances, flux intercompany. »
 
-### Scène 3 — BIOS entre en jeu (17 → 23 s)
+| Plan | Durée | Image | Graphisme |
+|---|---|---|---|
+| 2a | 4 s | Survol de drone d'une ville de nuit (Pexels 34180809 ou 33637800). | Des repères lumineux s'allument sur six immeubles : Holding, Filiale A, Filiale B, SCI… Des pointillés gris les relient, avec des trous. |
+| 2b | 4 s | Traînées de phares sur une autoroute vue du ciel (Pexels 15510227). | Chaque traînée reçoit son étiquette, sur son mot : **Refacturations**, **Redevances**, **Flux intercompany**, avec un écart qui clignote (−12 400 €). |
 
-| | |
-|---|---|
-| **Visuel** | Des lignes orange relient les cartes une à une, du haut vers le bas, et les écarts disparaissent. Le logo BIOS Madagascar se dessine au-dessus de la Holding. |
-| **À l'écran** | « Nous relions les chiffres de toutes vos entités. » |
-| **Transition** | Rangement de la maquette : les bâtiments s'enfoncent dans le sol, les routes orange fusionnent en une seule ligne. |
-| **Sons** | Un « click » doux par connexion, puis le son du logo. |
+**Transition 2 → 3 : balayage de lumière.** Une traînée de phares traverse tout l'écran et fait apparaître le plan suivant derrière elle.
+
+### Scène 3 — BIOS relie le groupe (17 → 23 s)
+
+> « Biosse Madagascar : nous relions les chiffres de toutes vos entités. »
+
+| Plan | Durée | Image | Graphisme |
+|---|---|---|---|
+| 3 | 6 s | Large plan aérien de la ville, la caméra s'élève lentement. | Des lignes orange partent de la Holding et relient tous les repères ; les pointillés gris disparaissent ; la ville semble s'allumer en orange. Le logo BIOS apparaît dans le ciel, au-dessus de l'horizon. |
+
+**Transition 3 → 4 : bascule de mise au point.** La caméra descend vers une fenêtre de bureau ; le reflet de la ville dans la vitre devient flou, et derrière la vitre, net, un contrôleur de gestion devant ses écrans.
 
 ### Scène 4 — La méthode (23 → 37 s)
 
-| | |
-|---|---|
-| **Visuel** | Une ligne horizontale avec 5 stations : **Collecter → Rapprocher → Expliquer → Calculer → Piloter**. Un flux de petits points (les données) part de la gauche et traverse les stations. Chaque station s'allume en blanc quand la voix la nomme ; sous elle, une illustration simple : fichiers qui entrent, deux colonnes qui s'alignent, une loupe sur un écart, une calculatrice, un tableau de bord. |
-| **À l'écran** | Le verbe de chaque station, au moment où la voix le dit. |
-| **Transition** | Dépliage : le plot « Piloter » se lève, pivote de 90° et s'ouvre en tableau de bord face caméra. |
-| **Sons** | Un clic par station, un souffle pour l'agrandissement. |
+> « Nous collectons vos données. Nous rapprochons les comptes. Nous expliquons chaque écart. Nous calculons vos refacturations. Et tout se retrouve dans vos tableaux de bord. »
+
+Un montage de cinq gros plans, une coupe nette sur chaque verbe. Le verbe s'affiche en grand, en bas à gauche, avec son numéro (01 à 05).
+
+| Plan | Durée | Image | Verbe |
+|---|---|---|---|
+| 4a | 2,5 s | Mains qui rassemblent des documents sur une table (Pexels 7687972). | **Collecter** |
+| 4b | 2,5 s | Stylo qui souligne un chiffre sur un relevé (Pexels 7055346). | **Rapprocher** |
+| 4c | 2,5 s | Main qui entoure une valeur au stylo (Pexels 8479056). | **Expliquer** |
+| 4d | 2,5 s | Gros plan sur un calcul et des pourcentages (Pexels 8293495). | **Calculer** |
+| 4e | 4 s | Analyste devant plusieurs écrans de tableaux de bord, dans un bureau sombre (Pexels 36418660 ou 38412247). | **Piloter** |
+
+**Transition 4 → 5 : recul à travers la vitre.** La caméra recule du bureau, traverse la fenêtre et s'éloigne au-dessus de la ville.
 
 ### Scène 5 — La preuve (37 → 50 s)
 
-| | |
-|---|---|
-| **Visuel** | Le tableau de bord recule et se pose à droite. À gauche, trois pastilles s'allument sur leur mot : **Groupes multi-entités**, **Holdings**, **Structures complexes**. Puis l'organigramme de la scène 2 réapparaît en fond et se multiplie jusqu'à environ 100 petites cartes reliées en orange. |
-| **À l'écran** | Un compteur qui monte jusqu'à **100**, puis « Près de 100 entités légales accompagnées. » |
-| **Option** | Si tu fournis les portraits de l'équipe contrôle de gestion, ils apparaissent en mosaïque juste après le compteur (« derrière les chiffres, une équipe »). Sans portraits, on reste sur l'organigramme. |
-| **Transition** | Grand recul : le tableau de bord redevient un bâtiment orange parmi 100 entités, puis tout s'aplatit en vague depuis le centre. |
-| **Sons** | Montée (riser) pendant le compteur, impact au moment du logo. |
+> « Groupes multi-entités, holdings, structures complexes : près de cent entités légales déjà accompagnées. »
+
+| Plan | Durée | Image | Graphisme |
+|---|---|---|---|
+| 5a | 6 s | La ville en accéléré, de la nuit vers l'aube (Pexels 34432727). | Les trois types de groupes apparaissent l'un après l'autre en titres fins. |
+| 5b | 7 s | Suite de l'accéléré, le ciel devient orange. | Des repères s'allument partout sur la ville, un compteur monte jusqu'à **100** : « Près de 100 entités légales accompagnées. » |
+
+Option : si tu fournis les portraits de l'équipe contrôle de gestion, trois ou quatre apparaissent en fondu dans les fenêtres éclairées des immeubles.
+
+**Transition 5 → 6 : reflet du soleil.** Le soleil passe l'horizon, un reflet de lumière orange envahit l'écran, puis se resserre en filet orange sous le logo.
 
 ### Scène 6 — Signature (50 → 58 s)
 
-| | |
-|---|---|
-| **Visuel** | Fond bleu nuit uni, logo BIOS Madagascar, filet orange, signature manuscrite « Du conseil à l'exécution », adresse du site. Fondu au noir sur la dernière seconde. |
-| **À l'écran** | « Contrôle de gestion. Vos chiffres au service de vos décisions. » |
-| **Sons** | Fin de la musique en fondu. |
+> « Contrôle de gestion. Vos chiffres au service de vos décisions. »
+
+| Plan | Durée | Image | Graphisme |
+|---|---|---|---|
+| 6 | 8 s | Fond bleu nuit très profond, reste de lumière orange qui s'éteint ; les bandes noires s'ouvrent. | Logo BIOS Madagascar, filet orange, slogan, signature « Du conseil à l'exécution », adresse du site. Fondu au noir. |
 
 ---
 
-## Ce qui change par rapport à la version 1
+## Ce qu'il me faut pour produire
 
-| | Version 1 | Version 2 |
-|---|---|---|
-| Fil conducteur | Une suite de cartes (enjeux, méthode, livrables, groupes) | Une seule image qui évolue : cellules → entités → organigramme relié → tableau de bord |
-| Accroche | Trois constats courts | Une situation concrète (« vos filiales envoient leurs chiffres ») et une question |
-| Transition 1 → 2 | Boule de feu | Plongée dans une cellule du tableur, qui devient le sol de la ville |
-| Méthode | 5 cartes | 5 stations traversées par un flux de données |
-| Preuve | Mosaïque de portraits | Compteur et organigramme de 100 entités (portraits en option) |
+1. **Ton accord pour télécharger les plans Pexels** : environ 10 clips en version HD (1080p), entre 10 et 40 Mo chacun, soit 200 à 300 Mo au total. Ils iraient dans `video/assets/footage/`. Licence Pexels : usage commercial libre, sans attribution obligatoire.
+2. **Le choix de la ville** : une ville générique de nuit (proposée ici) ou, si tu en as, des images d'Antananarivo de nuit, plus fortes pour BIOS Madagascar.
+3. **La validation du script** (inchangé depuis la proposition précédente).
+4. Les portraits de l'équipe contrôle de gestion, si tu veux l'option de la scène 5.
 
-## Ce qu'il faut valider avant de produire
-
-1. **Le script** : chaque phrase pilote le minutage. Les étapes « Rapprocher » et « Expliquer » remplacent « Structurer » et « Analyser » de la fiche, pour être plus concrètes. Si tu préfères garder les mots exacts de la fiche, je les remets.
-2. **Les noms d'entités** à l'écran (Holding, Filiale A, SCI, GIE…) : ils sont fictifs, aucun nom de client.
-3. **Les écarts chiffrés** de la scène 2 sont décoratifs et fictifs.
-4. **Les portraits** de l'équipe contrôle de gestion, si tu veux l'option de la scène 5.
-5. **Un vrai tableau de bord** flouté pour la scène 4, sinon j'en dessine un.
+Les numéros Pexels sont des candidats trouvés par recherche ; je les vérifierai un par un après téléchargement (cadrage, qualité, absence de logos de marque) et je remplacerai ceux qui ne conviennent pas. Avant d'animer, je ferai un storyboard en images avec les vraies images de ces plans.
