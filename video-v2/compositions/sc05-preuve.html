@@ -1,0 +1,37 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: transparent; color: #fff; font-family: "Montserrat", sans-serif; }
+    .k { position: absolute; font-weight: 500; font-size: 36px; letter-spacing: .28em; text-transform: uppercase; color: #14284a; text-shadow: 0 0 30px rgba(255,240,225,.7); white-space: nowrap; }
+    .k em { font-style: normal; color: #c75f12; }
+    #p5-g1 { left: 150px; top: 340px; }
+    #p5-g2 { left: 150px; top: 410px; }
+    #p5-g3 { left: 150px; top: 480px; }
+    #p5-pre { left: 0; right: 0; top: 330px; text-align: center; }
+    #p5-num { position: absolute; left: 0; right: 0; top: 390px; text-align: center; font-weight: 200; font-size: 220px; line-height: 1; color: #d8691a; text-shadow: 0 0 40px rgba(255,240,225,.6); }
+    #p5-post { left: 0; right: 0; top: 650px; text-align: center; }
+  </style>
+  <div id="root" data-composition-id="sc05" data-width="1920" data-height="1080">
+    <div class="k" id="p5-g1">Groupes multi-entités</div>
+    <div class="k" id="p5-g2">Holdings</div>
+    <div class="k" id="p5-g3">Structures complexes</div>
+    <div class="k" id="p5-pre">Près de</div>
+    <div id="p5-num">0</div>
+    <div class="k" id="p5-post">entités légales <em>accompagnées</em></div>
+  </div>
+  <script>
+    (function () {
+      var tl = gsap.timeline({ paused: true });
+      function inn(id, t) { tl.fromTo(id, { opacity: 0, y: 14, filter: "blur(12px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.9, ease: "power3.out" }, t); }
+      // Scène à 37,4 s, voix à 37,9 s : groupes 0,6 ; holdings 2,06 ; structures 2,81 ; près 4,01 ; cent 4,31 ; accompagnées 5,6
+      inn("#p5-g1", 0.55); inn("#p5-g2", 2.0); inn("#p5-g3", 2.75);
+      tl.to(["#p5-g1", "#p5-g2", "#p5-g3"], { opacity: 0, filter: "blur(10px)", duration: 0.45, ease: "power2.in" }, 3.55);
+      inn("#p5-pre", 3.95); inn("#p5-num", 4.15); inn("#p5-post", 5.5);
+      var c = { v: 0 }, num = document.getElementById("p5-num");
+      function show() { num.textContent = Math.round(c.v); }
+      tl.fromTo(c, { v: 0 }, { v: 100, duration: 1.3, ease: "power2.out", immediateRender: false, onUpdate: show }, 4.2);
+      tl.to(["#p5-pre", "#p5-num", "#p5-post"], { opacity: 0, filter: "blur(12px)", duration: 0.5, ease: "power2.in" }, 7.1);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["sc05"] = tl;
+    })();
+  </script>
+</template>

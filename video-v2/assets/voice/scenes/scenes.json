@@ -1,0 +1,483 @@
+{
+ "p1": {
+  "text": "Chaque mois, vos filiales envoient leurs chiffres. Des dizaines de fichiers. Et une seule question : lesquels sont justes ?",
+  "dur": 8.376,
+  "words": [
+   {
+    "text": "Chaque",
+    "start": 0.1,
+    "end": 0.475
+   },
+   {
+    "text": "mois",
+    "start": 0.475,
+    "end": 0.738
+   },
+   {
+    "text": "vos",
+    "start": 0.95,
+    "end": 1.05
+   },
+   {
+    "text": "filiales",
+    "start": 1.05,
+    "end": 1.45
+   },
+   {
+    "text": "envoient",
+    "start": 1.45,
+    "end": 1.625
+   },
+   {
+    "text": "leurs",
+    "start": 1.625,
+    "end": 1.775
+   },
+   {
+    "text": "chiffres",
+    "start": 1.775,
+    "end": 2.275
+   },
+   {
+    "text": "Des",
+    "start": 3.112,
+    "end": 3.362
+   },
+   {
+    "text": "dizaines",
+    "start": 3.362,
+    "end": 3.712
+   },
+   {
+    "text": "de",
+    "start": 3.712,
+    "end": 3.825
+   },
+   {
+    "text": "fichiers",
+    "start": 3.825,
+    "end": 4.45
+   },
+   {
+    "text": "Et",
+    "start": 5.287,
+    "end": 5.463
+   },
+   {
+    "text": "une",
+    "start": 5.463,
+    "end": 5.6
+   },
+   {
+    "text": "seule",
+    "start": 5.6,
+    "end": 5.825
+   },
+   {
+    "text": "question",
+    "start": 5.825,
+    "end": 6.325
+   },
+   {
+    "text": "lesquels",
+    "start": 6.588,
+    "end": 6.888
+   },
+   {
+    "text": "sont",
+    "start": 6.888,
+    "end": 7.013
+   },
+   {
+    "text": "justes",
+    "start": 7.013,
+    "end": 7.525
+   }
+  ]
+ },
+ "p2": {
+  "text": "Dans un groupe, les écarts se cachent entre les entités : refacturations, redevances, flux intercompany.",
+  "dur": 6.864,
+  "words": [
+   {
+    "text": "Dans",
+    "start": 0.1,
+    "end": 0.362
+   },
+   {
+    "text": "un",
+    "start": 0.362,
+    "end": 0.525
+   },
+   {
+    "text": "groupe",
+    "start": 0.525,
+    "end": 0.863
+   },
+   {
+    "text": "les",
+    "start": 1.012,
+    "end": 1.1
+   },
+   {
+    "text": "écarts",
+    "start": 1.1,
+    "end": 1.45
+   },
+   {
+    "text": "se",
+    "start": 1.45,
+    "end": 1.575
+   },
+   {
+    "text": "cachent",
+    "start": 1.575,
+    "end": 1.863
+   },
+   {
+    "text": "entre",
+    "start": 1.863,
+    "end": 2.1
+   },
+   {
+    "text": "les",
+    "start": 2.1,
+    "end": 2.175
+   },
+   {
+    "text": "entités",
+    "start": 2.175,
+    "end": 2.7
+   },
+   {
+    "text": "refacturations",
+    "start": 2.975,
+    "end": 3.837
+   },
+   {
+    "text": "redevances",
+    "start": 4.05,
+    "end": 4.775
+   },
+   {
+    "text": "flux",
+    "start": 4.888,
+    "end": 5.075
+   },
+   {
+    "text": "intercompany",
+    "start": 5.075,
+    "end": 6.025
+   }
+  ]
+ },
+ "p3": {
+  "text": "Biosse Madagascar : nous relions les chiffres de toutes vos entités.",
+  "dur": 4.32,
+  "words": [
+   {
+    "text": "Biosse",
+    "start": 0.1,
+    "end": 0.512
+   },
+   {
+    "text": "Madagascar",
+    "start": 0.512,
+    "end": 1.275
+   },
+   {
+    "text": "nous",
+    "start": 1.488,
+    "end": 1.587
+   },
+   {
+    "text": "relions",
+    "start": 1.587,
+    "end": 1.863
+   },
+   {
+    "text": "les",
+    "start": 1.863,
+    "end": 1.988
+   },
+   {
+    "text": "chiffres",
+    "start": 1.988,
+    "end": 2.375
+   },
+   {
+    "text": "de",
+    "start": 2.375,
+    "end": 2.487
+   },
+   {
+    "text": "toutes",
+    "start": 2.487,
+    "end": 2.7
+   },
+   {
+    "text": "vos",
+    "start": 2.7,
+    "end": 2.788
+   },
+   {
+    "text": "entités",
+    "start": 2.788,
+    "end": 3.475
+   }
+  ]
+ },
+ "p4": {
+  "text": "Nous collectons vos données. Nous rapprochons les comptes. Nous expliquons chaque écart. Nous calculons vos refacturations. Et tout se retrouve dans vos tableaux de bord.",
+  "dur": 12.576,
+  "words": [
+   {
+    "text": "Nous",
+    "start": 0.1,
+    "end": 0.35
+   },
+   {
+    "text": "collectons",
+    "start": 0.35,
+    "end": 0.85
+   },
+   {
+    "text": "vos",
+    "start": 0.85,
+    "end": 0.95
+   },
+   {
+    "text": "données",
+    "start": 0.95,
+    "end": 1.475
+   },
+   {
+    "text": "Nous",
+    "start": 2.312,
+    "end": 2.587
+   },
+   {
+    "text": "rapprochons",
+    "start": 2.587,
+    "end": 3.1
+   },
+   {
+    "text": "les",
+    "start": 3.1,
+    "end": 3.212
+   },
+   {
+    "text": "comptes",
+    "start": 3.212,
+    "end": 3.8
+   },
+   {
+    "text": "Nous",
+    "start": 4.638,
+    "end": 4.875
+   },
+   {
+    "text": "expliquons",
+    "start": 4.875,
+    "end": 5.425
+   },
+   {
+    "text": "chaque",
+    "start": 5.425,
+    "end": 5.688
+   },
+   {
+    "text": "écart",
+    "start": 5.688,
+    "end": 6.263
+   },
+   {
+    "text": "Nous",
+    "start": 7.1,
+    "end": 7.35
+   },
+   {
+    "text": "calculons",
+    "start": 7.35,
+    "end": 7.862
+   },
+   {
+    "text": "vos",
+    "start": 7.862,
+    "end": 7.975
+   },
+   {
+    "text": "refacturations",
+    "start": 7.975,
+    "end": 8.863
+   },
+   {
+    "text": "Et",
+    "start": 9.7,
+    "end": 9.887
+   },
+   {
+    "text": "tout",
+    "start": 9.887,
+    "end": 10.062
+   },
+   {
+    "text": "se",
+    "start": 10.062,
+    "end": 10.188
+   },
+   {
+    "text": "retrouve",
+    "start": 10.188,
+    "end": 10.588
+   },
+   {
+    "text": "dans",
+    "start": 10.588,
+    "end": 10.7
+   },
+   {
+    "text": "vos",
+    "start": 10.7,
+    "end": 10.787
+   },
+   {
+    "text": "tableaux",
+    "start": 10.787,
+    "end": 11.062
+   },
+   {
+    "text": "de",
+    "start": 11.062,
+    "end": 11.188
+   },
+   {
+    "text": "bord",
+    "start": 11.188,
+    "end": 11.725
+   }
+  ]
+ },
+ "p5": {
+  "text": "Groupes multi-entités, holdings, structures complexes : près de cent entités légales déjà accompagnées.",
+  "dur": 6.696,
+  "words": [
+   {
+    "text": "Groupes",
+    "start": 0.1,
+    "end": 0.5
+   },
+   {
+    "text": "multi-entités",
+    "start": 0.5,
+    "end": 1.4
+   },
+   {
+    "text": "holdings",
+    "start": 1.562,
+    "end": 2.225
+   },
+   {
+    "text": "structures",
+    "start": 2.312,
+    "end": 2.725
+   },
+   {
+    "text": "complexes",
+    "start": 2.725,
+    "end": 3.325
+   },
+   {
+    "text": "près",
+    "start": 3.513,
+    "end": 3.675
+   },
+   {
+    "text": "de",
+    "start": 3.675,
+    "end": 3.812
+   },
+   {
+    "text": "cent",
+    "start": 3.812,
+    "end": 4.013
+   },
+   {
+    "text": "entités",
+    "start": 4.013,
+    "end": 4.425
+   },
+   {
+    "text": "légales",
+    "start": 4.425,
+    "end": 4.8
+   },
+   {
+    "text": "déjà",
+    "start": 4.8,
+    "end": 5.1
+   },
+   {
+    "text": "accompagnées",
+    "start": 5.1,
+    "end": 5.85
+   }
+  ]
+ },
+ "p6": {
+  "text": "Contrôle de gestion. Vos chiffres au service de vos décisions.",
+  "dur": 4.944,
+  "words": [
+   {
+    "text": "Contrôle",
+    "start": 0.1,
+    "end": 0.588
+   },
+   {
+    "text": "de",
+    "start": 0.588,
+    "end": 0.713
+   },
+   {
+    "text": "gestion",
+    "start": 0.713,
+    "end": 1.262
+   },
+   {
+    "text": "Vos",
+    "start": 2.1,
+    "end": 2.375
+   },
+   {
+    "text": "chiffres",
+    "start": 2.375,
+    "end": 2.737
+   },
+   {
+    "text": "au",
+    "start": 2.737,
+    "end": 2.788
+   },
+   {
+    "text": "service",
+    "start": 2.788,
+    "end": 3.212
+   },
+   {
+    "text": "de",
+    "start": 3.212,
+    "end": 3.312
+   },
+   {
+    "text": "vos",
+    "start": 3.312,
+    "end": 3.425
+   },
+   {
+    "text": "décisions",
+    "start": 3.425,
+    "end": 4.088
+   }
+  ]
+ }
+}

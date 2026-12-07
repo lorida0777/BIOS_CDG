@@ -1,0 +1,45 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: transparent; color: #fff; font-family: "Montserrat", sans-serif; }
+    .k { position: absolute; font-weight: 300; font-size: 30px; letter-spacing: .32em; text-transform: uppercase; color: rgba(255,255,255,.92); text-shadow: 0 2px 24px rgba(0,0,0,.65); white-space: nowrap; }
+    .h { position: absolute; font-weight: 600; font-size: 52px; line-height: 1.12; color: #fff; text-shadow: 0 4px 34px rgba(0,0,0,.6); white-space: nowrap; }
+    .h em { font-style: normal; color: #f39a4e; }
+    #s2-a { left: 150px; top: 200px; }
+    #s2-b { left: 150px; top: 250px; }
+    .n { position: absolute; font-weight: 300; font-size: 28px; letter-spacing: .3em; color: rgba(255,255,255,.9); text-shadow: 0 2px 14px rgba(0,0,0,.85); white-space: nowrap; }
+    .tag { position: absolute; padding: 10px 20px 10px 24px; border: 1px solid rgba(243,154,78,.9); background: rgba(10,18,34,.55); font-weight: 400; font-size: 28px; letter-spacing: .2em; text-transform: uppercase; color: #fff; white-space: nowrap; }
+    .tag i { position: absolute; left: -1px; top: -1px; bottom: -1px; width: 4px; background: #e87a28; }
+    #s2-gap { position: absolute; left: 1180px; top: 700px; font-weight: 600; font-size: 34px; color: #f39a4e; text-shadow: 0 2px 14px rgba(0,0,0,.85); white-space: nowrap; }
+  </style>
+  <div id="root" data-composition-id="sc02" data-width="1920" data-height="1080">
+    <div class="k" id="s2-a">Dans un groupe,</div>
+    <div class="h" id="s2-b">les écarts se cachent <em>entre les entités</em>.</div>
+    <div class="n" id="s2-n1" style="left:860px;top:560px">HOLDING</div>
+    <div class="n" id="s2-n2" style="left:330px;top:690px">FILIALE A</div>
+    <div class="n" id="s2-n3" style="left:1390px;top:520px">FILIALE B</div>
+    <div class="n" id="s2-n4" style="left:640px;top:800px">SCI</div>
+    <div class="n" id="s2-n5" style="left:1500px;top:760px">GIE</div>
+    <div class="tag" id="s2-t1" style="left:880px;top:450px"><i></i>Refacturations</div>
+    <div class="tag" id="s2-t2" style="left:380px;top:600px"><i></i>Redevances</div>
+    <div class="tag" id="s2-t3" style="left:1060px;top:600px"><i></i>Flux intercompany</div>
+    <div id="s2-gap">−12&nbsp;400&nbsp;€</div>
+  </div>
+  <script>
+    (function () {
+      var tl = gsap.timeline({ paused: true });
+      function inn(id, t, d) { tl.fromTo(id, { opacity: 0, y: 14, filter: "blur(12px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: d || 0.9, ease: "power3.out" }, t); }
+      function out(id, t) { tl.to(id, { opacity: 0, filter: "blur(10px)", duration: 0.45, ease: "power2.in" }, t); }
+      // Scène à 9,4 s, voix à 9,9 s : dans 0,5 ; écarts 1,6 ; entités 2,67 ; refacturations 3,48 ; redevances 4,55 ; flux 5,39
+      inn("#s2-a", 0.5); inn("#s2-b", 1.5);
+      // Les noms des entités apparaissent sur « groupe », sur le plan de la ville, et partent avant la coupe vers l'autoroute (3,3 s)
+      ["#s2-n1", "#s2-n2", "#s2-n3", "#s2-n4", "#s2-n5"].forEach(function (id, i) { inn(id, 0.9 + i * 0.12, 0.8); });
+      out(["#s2-n1", "#s2-n2", "#s2-n3", "#s2-n4", "#s2-n5"], 2.8);
+      inn("#s2-t1", 3.42, 0.7); inn("#s2-t2", 4.5, 0.7); inn("#s2-t3", 5.32, 0.7);
+      inn("#s2-gap", 6.0, 0.6);
+      tl.to("#s2-gap", { opacity: 0.35, duration: 0.2, yoyo: true, repeat: 3, ease: "sine.inOut" }, 6.6);
+      out(["#s2-a", "#s2-b", "#s2-t1", "#s2-t2", "#s2-t3", "#s2-gap"], 7.3);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["sc02"] = tl;
+    })();
+  </script>
+</template>

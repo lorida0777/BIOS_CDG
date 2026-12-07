@@ -1,0 +1,67 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #193357; color: #fff; }
+    #s6-vign { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 50%, transparent 40%, rgba(5,12,28,.55) 100%); }
+    #s6-center { position: absolute; left: 0; right: 0; top: 168px; text-align: center; }
+    #s6-lockup { display: inline-block; }
+    #s6-logo-wrap { width: 691px; margin: 0 auto; }
+    #s6-logo { display: block; width: 691px; height: auto; }
+    #s6-sub { display: flex; justify-content: space-between; width: 691px; margin: 25px auto 0; font-family: "Montserrat", sans-serif; font-weight: 600; font-size: 55px; line-height: 1; color: #fff; }
+    #s6-sub span { display: inline-block; }
+    #s6-rule { width: 115px; height: 6px; background: #e87a28; margin: 58px auto 42px; }
+    #s6-slogan { font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 34px; letter-spacing: .22em; text-transform: uppercase; }
+    #s6-slogan .o { color: #e87a28; }
+    #s6-slogan .g { display: block; }
+    #s6-g2 { margin-top: 16px; }
+    #s6-sign-wrap { width: 461px; margin: 31px auto 0; }
+    #s6-sign { display: block; width: 461px; height: auto; }
+    #s6-pillars { position: absolute; left: 0; right: 0; bottom: 176px; text-align: center; font-family: "Montserrat", sans-serif; font-weight: 600; font-size: 28px; letter-spacing: .05em; color: #c9d3e0; }
+    #s6-pillars .o { color: #e87a28; margin: 0 .4em; }
+    #s6-url { position: absolute; left: 0; right: 0; bottom: 112px; text-align: center; font-family: "Montserrat", sans-serif; font-weight: 500; font-size: 28px; letter-spacing: .14em; color: rgba(255,255,255,.65); }
+    #s6-white { position: absolute; left: 0; top: 0; width: 691px; height: auto; }
+    #s6-black { position: absolute; inset: 0; background: #000; }
+  </style>
+  <div id="root" data-composition-id="sc06" data-width="1920" data-height="1080">
+    <div id="s6-vign"></div>
+    <div id="s6-center">
+      <div id="s6-lockup">
+        <div id="s6-logo-wrap" style="position:relative"><img id="s6-logo" src="assets/logo-bios.png" alt="BIOS" /><img id="s6-white" src="assets/logo-bios-blanc.png" alt="" /></div>
+        <div id="s6-sub"><span>M</span><span>A</span><span>D</span><span>A</span><span>G</span><span>A</span><span>S</span><span>C</span><span>A</span><span>R</span></div>
+      </div>
+      <div id="s6-rule"></div>
+      <div id="s6-slogan"><span class="g" id="s6-g1">Contrôle de gestion.</span><span class="g" id="s6-g2">Vos chiffres au service de vos <span class="o">décisions</span>.</span></div>
+      <div id="s6-sign-wrap"><img id="s6-sign" src="assets/signature.png" alt="Du conseil à l'exécution." /></div>
+    </div>
+    <div id="s6-pillars">Collecter <span class="o">•</span> Analyser <span class="o">•</span> Calculer <span class="o">•</span> Piloter</div>
+    <div id="s6-url">www.bios-expertise.fr</div>
+    <div id="s6-black"></div>
+  </div>
+  <script>
+    (function () {
+      var tl = gsap.timeline({ paused: true });
+      tl.fromTo("#s6-black", { opacity: 0 }, { opacity: 0, duration: 0.01 }, 0);
+      // Logo : arrivé en blanc, il prend ses couleurs par un balayage en diagonale (sans fondu, donc sans lettres fantômes)
+      var wp = { p: -25 };
+      // les deux logos ne se superposent jamais : le blanc à droite de la diagonale, la couleur à gauche
+      function cw() {
+        document.getElementById("s6-white").style.clipPath = "polygon(" + (wp.p + 25) + "% 0%, 101% 0%, 101% 100%, " + wp.p + "% 100%)";
+        document.getElementById("s6-logo").style.clipPath = "polygon(-1% 0%, " + (wp.p + 25) + "% 0%, " + wp.p + "% 100%, -1% 100%)";
+      }
+      cw();
+      tl.fromTo(wp, { p: -25 }, { p: 100, duration: 0.5, ease: "power2.inOut", onUpdate: cw, immediateRender: false }, 0.05);
+      tl.fromTo("#s6-sub span", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.6, stagger: 0.05, ease: "expo.out" }, 0.4);
+      tl.fromTo("#s6-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.7, ease: "power4.out" }, 1.2);
+      // Slogan en deux temps
+      tl.fromTo("#s6-g1", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out" }, 0.7);
+      tl.fromTo("#s6-g2", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out" }, 2.64);
+      // Signature écrite de gauche à droite
+      tl.fromTo("#s6-sign", { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.1, ease: "power1.inOut" }, 4.0);
+      tl.fromTo("#s6-pillars", { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "power2.out" }, 4.8);
+      tl.fromTo("#s6-url", { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "power2.out" }, 5.1);
+      // Tenue, puis fondu au noir sur la dernière seconde
+      tl.to("#s6-black", { opacity: 1, duration: 0.8, ease: "power2.in" }, 6.7);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["sc06"] = tl;
+    })();
+  </script>
+</template>

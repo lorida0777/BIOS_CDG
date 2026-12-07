@@ -1,0 +1,35 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: transparent; color: #fff; font-family: "Montserrat", sans-serif; }
+    .v { position: absolute; left: 150px; top: 720px; }
+    .v small { display: block; font-weight: 700; font-size: 30px; letter-spacing: .3em; color: #f39a4e; margin-bottom: 6px; text-shadow: 0 2px 16px rgba(0,0,0,.9); }
+    #s4-shade { position: absolute; left: 0; bottom: 0; width: 1300px; height: 520px; background: radial-gradient(ellipse at 15% 100%, rgba(6,12,24,.72) 0%, rgba(6,12,24,.45) 40%, rgba(6,12,24,0) 72%); }
+    .v span { display: block; transform-origin: 0 50%; font-weight: 300; font-size: 92px; letter-spacing: .16em; text-transform: uppercase; color: #fff; text-shadow: 0 4px 34px rgba(0,0,0,.6); white-space: nowrap; }
+  </style>
+  <div id="root" data-composition-id="sc04" data-width="1920" data-height="1080">
+    <div id="s4-shade"></div>
+    <div class="v" id="s4-v1"><small>01</small><span>Collecter</span></div>
+    <div class="v" id="s4-v2"><small>02</small><span>Rapprocher</span></div>
+    <div class="v" id="s4-v3"><small>03</small><span>Expliquer</span></div>
+    <div class="v" id="s4-v4"><small>04</small><span>Calculer</span></div>
+    <div class="v" id="s4-v5"><small>05</small><span>Piloter</span></div>
+  </div>
+  <script>
+    (function () {
+      var tl = gsap.timeline({ paused: true });
+      // Scène à 23,2 s, voix à 23,6 s : collectons 0,75 ; rapprochons 2,99 ; expliquons 5,28 ; calculons 7,75 ; et tout 10,1
+      // Les coupes d'image sont à 2,85 / 5,15 / 7,6 / 10,0 : chaque verbe sort juste avant la coupe
+      tl.fromTo("#s4-shade", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power1.out" }, 0.4);
+      tl.to("#s4-shade", { opacity: 0, duration: 0.5, ease: "power1.in" }, 13.4);
+      var T = [[0.7, 2.6], [2.95, 4.9], [5.25, 7.35], [7.7, 9.75], [10.05, 13.6]];
+      T.forEach(function (t, i) {
+        var id = "#s4-v" + (i + 1);
+        tl.fromTo(id + " span", { opacity: 0, scale: 1.06, filter: "blur(14px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.9, ease: "power3.out" }, t[0]);
+        tl.fromTo(id + " small", { opacity: 0, x: -14 }, { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" }, t[0] + 0.1);
+        tl.to([id + " span", id + " small"], { opacity: 0, duration: 0.25, ease: "power1.in" }, t[1]);
+      });
+      window.__timelines = window.__timelines || {};
+      window.__timelines["sc04"] = tl;
+    })();
+  </script>
+</template>
